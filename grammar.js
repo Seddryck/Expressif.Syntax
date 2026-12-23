@@ -8,11 +8,15 @@
 // @ts-check
 
 const ordinaryExpression = ($) => choice(
+  $.control_flow_call,
   $.function_call,
+  $.named_invocation,
   $.tuple_binding_shorthand,
   $.map_shorthand,
+  $.grouping_map_shorthand,
   $.tuple_projection,
   prec(-1, $.pair_component_access),
+  $.named_tuple_reference,
   $.parenthesized_expression,
 );
 
@@ -28,7 +32,15 @@ export default grammar({
     $.block_comment,
   ],
 
-  externals: ($) => [$._binding_prefix_tilde, $._binding_postfix_name, $._tagged_record_name],
+  externals: ($) => [
+    $._binding_prefix_tilde,
+    $._binding_postfix_name,
+    $._tagged_record_name,
+    $._boolean_operator,
+    $.date_literal,
+    $.date_time_literal,
+    $.time_literal,
+  ],
 
   supertypes: ($) => [
     $.value,
@@ -47,7 +59,66 @@ export default grammar({
   ],
 
   rules: {
-    source_file: ($) => $.root_expression,
+    source_file: ($) => optional(choice(
+      $.root_expression,
+      seq(repeat1($.named_definition), optional($.root_expression)),
+    )),
+
+    named_definition: ($) => seq(
+      "%define",
+      optional(seq(field("receiver", $.definition_receiver), ":>")),
+      field("name", $.definition_name),
+      optional(field("parameters", $.definition_parameter_list)),
+      optional(seq("->", field("result", $.definition_contract))),
+      "=",
+      field("body", $.root_expression),
+      ";",
+    ),
+
+    definition_name: (_) => token(prec(-2, /[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*/)),
+
+    definition_receiver: ($) => choice(
+      field("contract", $.definition_contract),
+      seq(
+        "(",
+        field("component", $.definition_receiver_component),
+        repeat1(seq(",", field("component", $.definition_receiver_component))),
+        ")",
+      ),
+    ),
+
+    definition_receiver_component: ($) => seq(
+      field("name", $.definition_name),
+      "->",
+      field("contract", $.definition_contract),
+    ),
+
+    definition_parameter_list: ($) => seq(
+      "(",
+      optional(seq($.definition_parameter, repeat(seq(",", $.definition_parameter)))),
+      ")",
+    ),
+
+    definition_parameter: ($) => seq(
+      field("name", $.definition_name),
+      optional(seq("->", field("contract", $.definition_contract))),
+      optional(seq("=", field("default", $._argument_value))),
+    ),
+
+    definition_contract: ($) => seq(
+      field("type", $.type_literal),
+      optional(field("strict", "!")),
+    ),
+
+    named_invocation: ($) => seq(
+      "&",
+      field("name", alias(token.immediate(prec(-2, /[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*/)), $.definition_name)),
+      optional(seq(
+        field("open", "("),
+        optional(choice($.argument_list, alias($._trailing_argument_list, $.argument_list))),
+        ")",
+      )),
+    ),
 
     line_comment: (_) => token(prec(-1, seq("//", /[^\r\n]*/))),
 
@@ -64,6 +135,7 @@ export default grammar({
         repeat(choice(
           seq("|", $._pipeline_stage),
           alias($._pipeline_map_shorthand, $.map_shorthand),
+          alias($._pipeline_grouping_map_shorthand, $.grouping_map_shorthand),
         )),
       ),
       alias($._leading_positional_binding_expression, $.input_binding_expression),
@@ -74,11 +146,17 @@ export default grammar({
       repeat(choice(
         seq("|", $._pipeline_stage),
         alias($._pipeline_map_shorthand, $.map_shorthand),
+        alias($._pipeline_grouping_map_shorthand, $.grouping_map_shorthand),
       )),
     )),
 
     map_shorthand: ($) => seq(
       "|>",
+      field("expression", alias($._map_shorthand_expression, $.open_expression)),
+    ),
+
+    grouping_map_shorthand: ($) => seq(
+      "|#>",
       field("expression", alias($._map_shorthand_expression, $.open_expression)),
     ),
 
@@ -101,7 +179,19 @@ export default grammar({
       ),
     ),
 
+    _pipeline_grouping_map_shorthand: ($) => choice(
+      prec(1, seq(
+        "|#>",
+        field("expression", alias($.parenthesized_open_expression, $.open_expression)),
+      )),
+      seq(
+        "|#>",
+        field("expression", alias($._map_shorthand_expression, $.open_expression)),
+      ),
+    ),
+
     expression: ($) => choice(
+      $.conditional_expression,
       $.binary_expression,
       $.guarded_expression,
       $.unary_expression,
@@ -114,11 +204,18 @@ export default grammar({
       field("right", $._shorthand_operand),
     )),
 
-    binary_operator: (_) => choice(
+    binary_operator: ($) => choice(
       "->",
-      "|AND", "|OR", "|XOR",
-      "|NAND", "|NOR", "|NXOR",
+      $._boolean_operator,
     ),
+
+    conditional_expression: ($) => seq(
+      field("left", $._shorthand_operand),
+      field("operator", $.conditional_operator),
+      field("right", $._shorthand_operand),
+    ),
+
+    conditional_operator: (_) => choice("?>", "<?"),
 
     unary_expression: ($) => prec.right(2, seq(
       field("operator", $.unary_operator),
@@ -138,10 +235,12 @@ export default grammar({
       $.numeric_literal,
       $.boolean_literal,
       $.ordering_literal,
+      $.quoted_typed_literal,
       $.all_literal,
       $.null_literal,
       $.quoted_literal,
       $.temporal_literal,
+      $.vector_literal,
       $.tuple_literal,
       $.pair_literal,
       $.grouping_literal,
@@ -168,17 +267,27 @@ export default grammar({
     ),
 
     // Binding stages are only reachable after an authored pipe and a source.
-    _pipeline_stage: ($) => choice($._pipeline_expression, $.input_binding_expression),
+    _pipeline_stage: ($) => choice(
+      $._pipeline_expression,
+      $.input_binding_expression,
+      $.value_reference_stage,
+    ),
+
+    value_reference_stage: ($) => field("reference", $.variable),
 
     _pipeline_expression: ($) => choice(
+      $.conditional_expression,
       $.binary_expression,
       $.guarded_expression,
       $.unary_expression,
+      $.control_flow_call,
       $.function_call,
+      $.named_invocation,
       $.tuple_binding_shorthand,
       prec(1, $.record_access),
       $.tuple_projection,
       $.pair_component_access,
+      $.named_tuple_reference,
       alias($._parenthesized_pipeline_expression, $.parenthesized_expression),
     ),
 
@@ -227,7 +336,9 @@ export default grammar({
       ),
     ),
 
-    pair_component_access: (_) => /\$(?:key|value)/,
+    pair_component_access: (_) => token(prec(1, /\$(?:key|value)/)),
+
+    named_tuple_reference: (_) => token(prec(1, /\$[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*/)),
 
     // Tilde binds a function name, never a call or an arbitrary expression.
     // Scanner lookahead enforces adjacency even across named comment extras.
@@ -283,11 +394,13 @@ export default grammar({
       $.value,
       $.tuple_projection,
       $.pair_component_access,
+      $.named_tuple_reference,
       $.parameterized_expression,
       $.parenthesized_expression,
       $.guarded_expression,
       $.unary_expression,
       $.binary_expression,
+      $.conditional_expression,
     ),
 
     named_argument: ($) => seq(
@@ -316,6 +429,7 @@ export default grammar({
     ),
 
     _argument_value: ($) => choice(
+      $.conditional_expression,
       $.binary_expression,
       $.guarded_expression,
       $.unary_expression,
@@ -323,6 +437,7 @@ export default grammar({
       $.value,
       $.tuple_projection,
       $.pair_component_access,
+      $.named_tuple_reference,
       alias($._nested_open_expression, $.open_expression),
       $.parameterized_expression,
       $.parenthesized_expression,
@@ -333,7 +448,7 @@ export default grammar({
     _nested_open_expression: ($) => choice(
       alias($._leading_positional_binding_expression, $.input_binding_expression),
       seq(
-        choice($.parenthesized_expression, $.unary_expression, $.binary_expression, $.guarded_expression),
+        choice($.parenthesized_expression, $.unary_expression, $.binary_expression, $.conditional_expression, $.guarded_expression),
         "|",
         $._pipeline_stage,
         repeat(seq("|", $._pipeline_stage)),
@@ -343,11 +458,15 @@ export default grammar({
         repeat(seq("|", $._pipeline_stage)),
       ),
       seq(
-        choice($.function_call, $.tuple_binding_shorthand),
+        $.grouping_map_shorthand,
         repeat(seq("|", $._pipeline_stage)),
       ),
       seq(
-        $.tuple_projection,
+        choice($.control_flow_call, $.function_call, $.named_invocation, $.tuple_binding_shorthand),
+        repeat(seq("|", $._pipeline_stage)),
+      ),
+      seq(
+        choice($.tuple_projection, $.named_tuple_reference),
         "|",
         $._pipeline_stage,
         repeat(seq("|", $._pipeline_stage)),
@@ -369,10 +488,12 @@ export default grammar({
       choice(
         seq("|", $._pipeline_stage),
         alias($._pipeline_map_shorthand, $.map_shorthand),
+        alias($._pipeline_grouping_map_shorthand, $.grouping_map_shorthand),
       ),
       repeat(choice(
         seq("|", $._pipeline_stage),
         alias($._pipeline_map_shorthand, $.map_shorthand),
+        alias($._pipeline_grouping_map_shorthand, $.grouping_map_shorthand),
       )),
     ),
 
@@ -410,7 +531,7 @@ export default grammar({
 
     parameterized_expression: ($) => prec.dynamic(3, seq(
       "{",
-      field("source", choice($.value, $.tuple_projection)),
+      field("source", choice($.value, $.tuple_projection, $.named_tuple_reference)),
       "|",
       field("expression", $.open_expression),
       "}",
@@ -427,9 +548,11 @@ export default grammar({
       $.ordering_literal,
       $.all_literal,
       $.null_literal,
+      $.quoted_typed_literal,
       $.quoted_literal,
       $.temporal_literal,
       $.array_literal,
+      $.vector_literal,
       $.tuple_literal,
       $.pair_literal,
       $.grouping_literal,
@@ -456,6 +579,7 @@ export default grammar({
     interval_bound: ($) => choice(
       $.numeric_literal,
       $.boolean_literal,
+      $.quoted_typed_literal,
       $.quoted_literal,
       $.temporal_literal,
       $.infinite_bound,
@@ -503,10 +627,12 @@ export default grammar({
       choice(
         seq("|", $._pipeline_stage),
         alias($._pipeline_map_shorthand, $.map_shorthand),
+        alias($._pipeline_grouping_map_shorthand, $.grouping_map_shorthand),
       ),
       repeat(choice(
         seq("|", $._pipeline_stage),
         alias($._pipeline_map_shorthand, $.map_shorthand),
+        alias($._pipeline_grouping_map_shorthand, $.grouping_map_shorthand),
       )),
     )),
 
@@ -517,6 +643,7 @@ export default grammar({
       $.guarded_expression,
       $.unary_expression,
       $.binary_expression,
+      $.conditional_expression,
     ),
 
     _compound_value: ($) => choice(
@@ -530,9 +657,11 @@ export default grammar({
       $.ordering_literal,
       $.all_literal,
       $.null_literal,
+      $.quoted_typed_literal,
       $.quoted_literal,
       $.temporal_literal,
       $.array_literal,
+      $.vector_literal,
       $.tuple_literal,
       $.pair_literal,
       $.grouping_literal,
@@ -576,6 +705,58 @@ export default grammar({
       field("spread", "..."),
       field("expression", optional($._positional_spread_operand)),
     )),
+
+    vector_literal: ($) => seq(
+      "V",
+      "(",
+      optional(seq(
+        $.vector_element,
+        repeat(seq(",", $.vector_element)),
+      )),
+      ")",
+    ),
+
+    vector_element: ($) => choice(
+      seq(
+        field("spread", "..."),
+        field("expression", optional($._positional_spread_operand)),
+      ),
+      field("expression", choice(
+        alias($._tuple_binding_open_expression, $.open_expression),
+        alias($._array_closed_expression, $.closed_expression),
+        $._compound_value,
+      )),
+    ),
+
+    control_flow_call: ($) => prec(2, seq(
+      field("name", $.control_flow_name),
+      "(",
+      $.control_flow_branch_list,
+      ")",
+    )),
+
+    control_flow_name: (_) => token(prec(2, choice(
+      /[Ss][Ww][Ii][Tt][Cc][Hh]/,
+      /[Tt][Rr][Yy]/,
+    ))),
+
+    control_flow_branch_list: ($) => seq(
+      choice($.control_flow_branch, $.control_flow_fallback),
+      repeat(seq(",", choice($.control_flow_branch, $.control_flow_fallback))),
+      optional(","),
+    ),
+
+    control_flow_branch: ($) => seq(
+      field("condition", $._argument_value),
+      "=>",
+      field("action", $._argument_value),
+    ),
+
+    control_flow_fallback: ($) => seq(
+      "_",
+      "=>",
+      field("action", $._argument_value),
+    ),
 
     _tuple_binding_open_expression: ($) => seq($.tuple_binding_shorthand),
 
@@ -715,6 +896,12 @@ export default grammar({
 
     null_literal: (_) => "#null",
 
+    quoted_typed_literal: ($) => seq(
+      "#",
+      field("representation", $.double_quoted_literal),
+      field("type", optional($.type_literal)),
+    ),
+
     quoted_literal: ($) => choice(
       $.double_quoted_literal,
       $.backtick_quoted_literal,
@@ -746,10 +933,5 @@ export default grammar({
       $.time_literal,
     ),
 
-    date_literal: (_) => /#"[0-9]{4}-[0-9]{2}-[0-9]{2}"/,
-
-    date_time_literal: (_) => /#"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}"/,
-
-    time_literal: (_) => /#"[0-9]{2}:[0-9]{2}:[0-9]{2}"/,
   },
 });

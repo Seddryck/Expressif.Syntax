@@ -1,0 +1,232 @@
+==================
+Untyped quoted representation
+==================
+
+#"Belgium"
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (quoted_typed_literal
+        representation: (double_quoted_literal
+          (double_quoted_content))))))
+
+==================
+Typed quoted representation with escape
+==================
+
+#"say \"hello\"":text
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (quoted_typed_literal
+        representation: (double_quoted_literal
+          (double_quoted_content)
+          (escape_sequence)
+          (double_quoted_content)
+          (escape_sequence))
+        type: (type_literal)))))
+
+==================
+Quoted typed representations in containers and intervals
+==================
+
+{#"1":integer, I[#"A":text,#"Z":text]}
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (array_literal
+        (array_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        (array_element
+          expression: (interval_literal
+            lower_bound: (interval_bound
+              (quoted_typed_literal
+                representation: (double_quoted_literal
+                  (double_quoted_content))
+                type: (type_literal)))
+            upper_bound: (interval_bound
+              (quoted_typed_literal
+                representation: (double_quoted_literal
+                  (double_quoted_content))
+                type: (type_literal)))))))))
+
+==================
+Temporal representation remains specialized
+==================
+
+#"2025-12-17"
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (date_literal))))
+
+==================
+Explicit temporal suffixes
+==================
+
+{#"2026-07-15":date, #"2026-07-15T10:00:00":datetime, #"10:00:00":time, #"2026-07-15T10:00:00":datetimeoffset, #"2026-07-15T10:00:00":text}
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (array_literal
+        (array_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        (array_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        (array_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        (array_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        (array_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))))))
+
+==================
+Explicit temporal suffixes after comments and whitespace
+==================
+
+#"2026-07-15" /* keep */ :date | coerce(:text)
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (quoted_typed_literal
+        representation: (double_quoted_literal
+          (double_quoted_content))
+        (block_comment)
+        type: (type_literal))
+      (function_call
+        name: (function_name)
+        (argument_list
+          (positional_argument
+            (type_literal)))))))
+
+==================
+Explicit temporal suffix after line comment
+==================
+
+#"10:00:00" // authored time
+:time
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (quoted_typed_literal
+        representation: (double_quoted_literal
+          (double_quoted_content))
+        (line_comment)
+        type: (type_literal)))))
+
+==================
+Explicit temporal suffixes in intervals and positional arguments
+==================
+
+I[#"2026-07-15":date, #"2026-07-16":date] | compare(#"2026-07-15T10:00:00":datetime)
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (interval_literal
+        lower_bound: (interval_bound
+          (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        upper_bound: (interval_bound
+          (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal))))
+      (function_call
+        name: (function_name)
+        (argument_list
+          (positional_argument
+            (quoted_typed_literal
+              representation: (double_quoted_literal
+                (double_quoted_content))
+              type: (type_literal))))))))
+
+==================
+Datum with offset-bearing representations and explicit type names
+==================
+
+T(#"2026-07-15T10:00:00+02:00", #"2026-07-15T10:00:00Z":datetimeoffset, #"2026-07-15T10:00:00.1234567-03:30":datetimeoffset)
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (tuple_literal
+        (tuple_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))))
+        (tuple_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))
+        (tuple_element
+          expression: (quoted_typed_literal
+            representation: (double_quoted_literal
+              (double_quoted_content))
+            type: (type_literal)))))))
+
+==================
+Unsuffixed temporal representations followed by a comment
+==================
+
+{#"2026-07-15" /* keep */, #"2026-07-15T10:00:00", #"10:00:00"}
+
+---
+
+(source_file
+  (root_expression
+    (closed_expression
+      (array_literal
+        (array_element
+          (date_literal))
+        (block_comment)
+        (array_element
+          (date_time_literal))
+        (array_element
+          (time_literal))))))

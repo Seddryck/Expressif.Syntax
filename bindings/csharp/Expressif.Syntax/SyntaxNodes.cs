@@ -11,6 +11,9 @@ public enum SyntaxKind
     OpenExpression,
     ClosedExpression,
     FunctionCall,
+    ControlFlowCall,
+    ControlFlowBranch,
+    ControlFlowFallback,
     PositionalArgument,
     SpreadArgument,
     NamedArgument,
@@ -22,6 +25,7 @@ public enum SyntaxKind
     AllLiteral,
     NullLiteral,
     QuotedLiteral,
+    QuotedTypedLiteral,
     DateLiteral,
     DateTimeLiteral,
     TimeLiteral,
@@ -33,6 +37,8 @@ public enum SyntaxKind
     RecordAccess,
     ArrayLiteral,
     ArrayElement,
+    VectorLiteral,
+    VectorElement,
     TupleLiteral,
     TupleElement,
     PairLiteral,
@@ -48,15 +54,26 @@ public enum SyntaxKind
     ParenthesizedExpression,
     IntervalLiteral,
     MapShorthand,
+    GroupingMapShorthand,
     UnaryExpression,
     UnaryOperator,
     GuardedExpression,
     BinaryExpression,
     BinaryOperator,
+    ConditionalExpression,
+    ConditionalOperator,
     InputBindingExpression,
+    ValueReferenceStage,
     BindingName,
     PositionalBindingPattern,
     TupleBindingShorthand,
+    NamedDefinition,
+    NamedInvocation,
+    DefinitionReceiver,
+    DefinitionReceiverComponent,
+    DefinitionParameter,
+    DefinitionContract,
+    NamedTupleReference,
 }
 
 public readonly record struct SourceSpan(int Start, int Length)
@@ -84,16 +101,140 @@ public abstract class SyntaxNode
 
 public sealed class SourceFileSyntax : SyntaxNode
 {
-    internal SourceFileSyntax(SourceSpan span, string text, RootExpressionSyntax expression, IEnumerable<CommentSyntax> comments)
+    internal SourceFileSyntax(SourceSpan span, string text, IReadOnlyList<NamedDefinitionSyntax> definitions,
+        RootExpressionSyntax? entryExpression, IEnumerable<CommentSyntax> comments)
         : base(SyntaxKind.SourceFile, span, text,
-            new SyntaxNode[] { expression }.Concat(comments).OrderBy(child => child.Span.Start))
+            definitions.Cast<SyntaxNode>()
+                .Concat(entryExpression is null ? [] : new SyntaxNode[] { entryExpression })
+                .Concat(comments).OrderBy(child => child.Span.Start))
     {
-        Expression = expression;
+        Definitions = Array.AsReadOnly(definitions.ToArray());
+        EntryExpression = entryExpression;
         Comments = Array.AsReadOnly(comments.OrderBy(comment => comment.Span.Start).ToArray());
     }
 
-    public RootExpressionSyntax Expression { get; }
+    public IReadOnlyList<NamedDefinitionSyntax> Definitions { get; }
+    public RootExpressionSyntax? EntryExpression { get; }
+    public RootExpressionSyntax Expression => EntryExpression
+        ?? throw new InvalidOperationException("The document has no entry expression.");
     public IReadOnlyList<CommentSyntax> Comments { get; }
+}
+
+public sealed class NamedDefinitionSyntax : SyntaxNode
+{
+    internal NamedDefinitionSyntax(SourceSpan span, string text, string name, SourceSpan nameSpan,
+        DefinitionReceiverSyntax? receiver, IReadOnlyList<DefinitionParameterSyntax> parameters,
+        bool hasParameterList, DefinitionContractSyntax? result, RootExpressionSyntax body)
+        : base(SyntaxKind.NamedDefinition, span, text,
+            (receiver is null ? [] : new SyntaxNode[] { receiver }).Concat(parameters)
+                .Concat(result is null ? [] : new SyntaxNode[] { result }).Append(body))
+    {
+        Name = name;
+        NameSpan = nameSpan;
+        Receiver = receiver;
+        Parameters = Array.AsReadOnly(parameters.ToArray());
+        HasParameterList = hasParameterList;
+        Result = result;
+        Body = body;
+    }
+
+    public string Name { get; }
+    public SourceSpan NameSpan { get; }
+    public DefinitionReceiverSyntax? Receiver { get; }
+    public IReadOnlyList<DefinitionParameterSyntax> Parameters { get; }
+    public bool HasParameterList { get; }
+    public DefinitionContractSyntax? Result { get; }
+    public RootExpressionSyntax Body { get; }
+}
+
+public sealed class DefinitionContractSyntax : SyntaxNode
+{
+    internal DefinitionContractSyntax(SourceSpan span, string text, TypeLiteralSyntax type, bool isStrict)
+        : base(SyntaxKind.DefinitionContract, span, text, [type])
+    {
+        Type = type;
+        IsStrict = isStrict;
+    }
+
+    public TypeLiteralSyntax Type { get; }
+    public bool IsStrict { get; }
+}
+
+public sealed class DefinitionReceiverSyntax : SyntaxNode
+{
+    internal DefinitionReceiverSyntax(SourceSpan span, string text, DefinitionContractSyntax? contract,
+        IReadOnlyList<DefinitionReceiverComponentSyntax> components)
+        : base(SyntaxKind.DefinitionReceiver, span, text, contract is null ? components : [contract])
+    {
+        Contract = contract;
+        Components = Array.AsReadOnly(components.ToArray());
+    }
+
+    public DefinitionContractSyntax? Contract { get; }
+    public IReadOnlyList<DefinitionReceiverComponentSyntax> Components { get; }
+}
+
+public sealed class DefinitionReceiverComponentSyntax : SyntaxNode
+{
+    internal DefinitionReceiverComponentSyntax(SourceSpan span, string text, string name, SourceSpan nameSpan,
+        DefinitionContractSyntax contract)
+        : base(SyntaxKind.DefinitionReceiverComponent, span, text, [contract])
+    {
+        Name = name;
+        NameSpan = nameSpan;
+        Contract = contract;
+    }
+
+    public string Name { get; }
+    public SourceSpan NameSpan { get; }
+    public DefinitionContractSyntax Contract { get; }
+}
+
+public sealed class DefinitionParameterSyntax : SyntaxNode
+{
+    internal DefinitionParameterSyntax(SourceSpan span, string text, string name, SourceSpan nameSpan,
+        DefinitionContractSyntax? contract, ExpressionSyntax? defaultValue)
+        : base(SyntaxKind.DefinitionParameter, span, text,
+            (contract is null ? [] : new SyntaxNode[] { contract })
+                .Concat(defaultValue is null ? [] : new SyntaxNode[] { defaultValue }))
+    {
+        Name = name;
+        NameSpan = nameSpan;
+        Contract = contract;
+        DefaultValue = defaultValue;
+    }
+
+    public string Name { get; }
+    public SourceSpan NameSpan { get; }
+    public DefinitionContractSyntax? Contract { get; }
+    public ExpressionSyntax? DefaultValue { get; }
+}
+
+public sealed class NamedTupleReferenceSyntax : ExpressionSyntax
+{
+    internal NamedTupleReferenceSyntax(SourceSpan span, string text)
+        : base(SyntaxKind.NamedTupleReference, span, text, null)
+        => Name = text[1..];
+
+    public string Name { get; }
+}
+
+public sealed class NamedInvocationSyntax : ExpressionSyntax
+{
+    internal NamedInvocationSyntax(SourceSpan span, string text, string name, SourceSpan nameSpan,
+        bool hasParentheses, IReadOnlyList<ArgumentSyntax> arguments)
+        : base(SyntaxKind.NamedInvocation, span, text, arguments)
+    {
+        Name = name;
+        NameSpan = nameSpan;
+        HasParentheses = hasParentheses;
+        Arguments = Array.AsReadOnly(arguments.ToArray());
+    }
+
+    public string Name { get; }
+    public SourceSpan NameSpan { get; }
+    public bool HasParentheses { get; }
+    public IReadOnlyList<ArgumentSyntax> Arguments { get; }
 }
 
 public abstract class CommentSyntax : SyntaxNode
@@ -193,6 +334,61 @@ public sealed class FunctionCallSyntax : ExpressionSyntax
     public IReadOnlyList<ArgumentSyntax> Arguments { get; }
 }
 
+public abstract class ControlFlowBranchSyntax : SyntaxNode
+{
+    protected ControlFlowBranchSyntax(
+        SyntaxKind kind,
+        SourceSpan span,
+        string text,
+        IEnumerable<SyntaxNode> children)
+        : base(kind, span, text, children) { }
+
+    public abstract ExpressionSyntax Action { get; }
+}
+
+public sealed class ConditionalControlFlowBranchSyntax : ControlFlowBranchSyntax
+{
+    internal ConditionalControlFlowBranchSyntax(
+        SourceSpan span,
+        string text,
+        ExpressionSyntax condition,
+        ExpressionSyntax action)
+        : base(SyntaxKind.ControlFlowBranch, span, text, [condition, action])
+    {
+        Condition = condition;
+        Action = action;
+    }
+
+    public ExpressionSyntax Condition { get; }
+    public override ExpressionSyntax Action { get; }
+}
+
+public sealed class ControlFlowFallbackSyntax : ControlFlowBranchSyntax
+{
+    internal ControlFlowFallbackSyntax(SourceSpan span, string text, ExpressionSyntax action)
+        : base(SyntaxKind.ControlFlowFallback, span, text, [action])
+        => Action = action;
+
+    public override ExpressionSyntax Action { get; }
+}
+
+public sealed class ControlFlowCallSyntax : ExpressionSyntax
+{
+    internal ControlFlowCallSyntax(
+        SourceSpan span,
+        string text,
+        string name,
+        IEnumerable<ControlFlowBranchSyntax> branches)
+        : base(SyntaxKind.ControlFlowCall, span, text, branches)
+    {
+        Name = name;
+        Branches = Array.AsReadOnly(branches.ToArray());
+    }
+
+    public string Name { get; }
+    public IReadOnlyList<ControlFlowBranchSyntax> Branches { get; }
+}
+
 /// <summary>A pipeline stage that binds its preceding value and preserves its complete authored body.</summary>
 public sealed class InputBindingExpressionSyntax : ExpressionSyntax
 {
@@ -264,6 +460,25 @@ public sealed class MapShorthandSyntax : ExpressionSyntax
     public OpenExpressionSyntax Expression { get; }
 }
 
+/// <summary>An authored value reference used as a pipeline application stage.</summary>
+public sealed class ValueReferenceStageSyntax : ExpressionSyntax
+{
+    internal ValueReferenceStageSyntax(SourceSpan span, string text, VariableSyntax reference)
+        : base(SyntaxKind.ValueReferenceStage, span, text, [reference])
+        => Reference = reference;
+
+    public VariableSyntax Reference { get; }
+}
+
+public sealed class GroupingMapShorthandSyntax : ExpressionSyntax
+{
+    internal GroupingMapShorthandSyntax(SourceSpan span, string text, OpenExpressionSyntax expression)
+        : base(SyntaxKind.GroupingMapShorthand, span, text, [expression])
+        => Expression = expression;
+
+    public OpenExpressionSyntax Expression { get; }
+}
+
 public sealed class UnaryOperatorSyntax : SyntaxNode
 {
     internal UnaryOperatorSyntax(SourceSpan span, string text)
@@ -319,6 +534,41 @@ public sealed class BinaryExpressionSyntax : ExpressionSyntax
 
     public ExpressionSyntax Left { get; }
     public BinaryOperatorSyntax Operator { get; }
+    public ExpressionSyntax Right { get; }
+}
+
+public enum ConditionalDirection
+{
+    Forward,
+    Backward,
+}
+
+public sealed class ConditionalOperatorSyntax : SyntaxNode
+{
+    internal ConditionalOperatorSyntax(SourceSpan span, string text, ConditionalDirection direction)
+        : base(SyntaxKind.ConditionalOperator, span, text)
+        => Direction = direction;
+
+    public ConditionalDirection Direction { get; }
+}
+
+public sealed class ConditionalExpressionSyntax : ExpressionSyntax
+{
+    internal ConditionalExpressionSyntax(
+        SourceSpan span,
+        string text,
+        ExpressionSyntax left,
+        ConditionalOperatorSyntax @operator,
+        ExpressionSyntax right)
+        : base(SyntaxKind.ConditionalExpression, span, text, [left, @operator, right])
+    {
+        Left = left;
+        Operator = @operator;
+        Right = right;
+    }
+
+    public ExpressionSyntax Left { get; }
+    public ConditionalOperatorSyntax Operator { get; }
     public ExpressionSyntax Right { get; }
 }
 
@@ -501,6 +751,24 @@ public sealed class TupleLiteralSyntax : ValueSyntax
         => Elements = Array.AsReadOnly(elements);
 
     public IReadOnlyList<TupleElementSyntax> Elements { get; }
+}
+
+public sealed class VectorLiteralSyntax : ValueSyntax
+{
+    internal VectorLiteralSyntax(SourceSpan span, string text, IEnumerable<VectorElementSyntax> elements)
+        : this(span, text, elements.ToArray()) { }
+
+    private VectorLiteralSyntax(SourceSpan span, string text, VectorElementSyntax[] elements)
+        : base(SyntaxKind.VectorLiteral, span, text, elements)
+        => Elements = Array.AsReadOnly(elements);
+
+    public IReadOnlyList<VectorElementSyntax> Elements { get; }
+}
+
+public sealed class VectorElementSyntax : PositionalElementSyntax
+{
+    internal VectorElementSyntax(SourceSpan span, string text, ExpressionSyntax? expression, bool isSpread)
+        : base(SyntaxKind.VectorElement, span, text, expression, isSpread) { }
 }
 
 public sealed class TupleElementSyntax : PositionalElementSyntax
@@ -721,6 +989,27 @@ public sealed class QuotedLiteralSyntax : ValueSyntax
 
     public QuotingStyle QuotingStyle { get; }
     public string Value { get; }
+}
+
+public sealed class QuotedTypedLiteralSyntax : ValueSyntax
+{
+    internal QuotedTypedLiteralSyntax(
+        SourceSpan span,
+        string text,
+        QuotedLiteralSyntax representation,
+        TypeLiteralSyntax? type)
+        : base(
+            SyntaxKind.QuotedTypedLiteral,
+            span,
+            text,
+            type is null ? [representation] : [representation, type])
+    {
+        Representation = representation;
+        Type = type;
+    }
+
+    public QuotedLiteralSyntax Representation { get; }
+    public TypeLiteralSyntax? Type { get; }
 }
 
 public abstract class TemporalLiteralSyntax : ValueSyntax

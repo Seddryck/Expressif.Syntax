@@ -204,7 +204,7 @@ a |NAND b |AND c |NOR d |OR e |NXOR f |XOR g
 Complementary shorthand whitespace variants
 ==================
 
-a|NAND b |NORc  |NXOR  d
+a|NAND b |NOR c  |NXOR  d
 
 ---
 
@@ -407,11 +407,8 @@ Unary shorthand requires an operand
 ---
 
 (source_file
-  (root_expression
-    (open_expression
-      (unary_expression
-        (unary_operator)
-        (MISSING pair_component_access)))))
+  (ERROR
+    (unary_operator)))
 
 ==================
 Binary shorthand requires a right operand
@@ -439,11 +436,12 @@ Binary shorthand requires a left operand
 ---
 
 (source_file
-  (ERROR)
   (root_expression
     (open_expression
+      (MISSING pair_component_access)
       (function_call
-        (function_name)))))
+        (function_name))))
+  (ERROR))
 
 ==================
 Malformed binary shorthand operator
@@ -504,11 +502,12 @@ Complementary binary shorthand requires a left operand
 ---
 
 (source_file
-  (ERROR)
   (root_expression
     (open_expression
+      (MISSING pair_component_access)
       (function_call
-        (function_name)))))
+        (function_name))))
+  (ERROR))
 
 ==================
 Malformed complementary binary shorthand operator

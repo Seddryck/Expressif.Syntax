@@ -7,10 +7,17 @@ param(
     [Parameter(Mandatory)]
     [string] $NativeAssetsDirectory,
 
+    [bool] $IncludeMacOSNativeAssets = $true,
+
     [string] $OutputDirectory = 'artifacts'
 )
 
 $ErrorActionPreference = 'Stop'
+
+if (-not $IncludeMacOSNativeAssets -and
+    $Version -notmatch '^1\.0\.0-(beta|pr)\.[1-9][0-9]*$') {
+    throw 'Only the Expressif.Syntax 1.0 beta and its validation packages may omit macOS native assets.'
+}
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
 $projectPath = Join-Path $repositoryRoot 'bindings/csharp/Expressif.Syntax/Expressif.Syntax.csproj'
 $nativeAssetsPath = Join-Path $repositoryRoot $NativeAssetsDirectory
@@ -22,6 +29,7 @@ $properties = @(
     "/p:Version=$Version"
     "/p:PackageVersion=$Version"
     "/p:NativeAssetsDirectory=$nativeAssetsPath"
+    "/p:IncludeMacOSNativeAssets=$($IncludeMacOSNativeAssets.ToString().ToLowerInvariant())"
 )
 
 dotnet pack $projectPath `

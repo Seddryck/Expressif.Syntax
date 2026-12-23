@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feat/v1.0
   pull_request:
   workflow_dispatch:
 
@@ -21,6 +22,8 @@ jobs:
     outputs:
       patch: ${{ steps.gitversion.outputs.patch }}
       semver: ${{ steps.gitversion.outputs.semver }}
+      native_matrix: ${{ steps.platforms.outputs.matrix }}
+      include_macos: ${{ steps.platforms.outputs.include_macos }}
 
     steps:
       - name: Check out repository history
@@ -29,12 +32,33 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Select package platforms
+        id: platforms
+        shell: pwsh
+        run: |
+          $includeMacOS = $env:GITHUB_REF -ne 'refs/heads/feat/v1.0' -and
+            $env:GITHUB_BASE_REF -ne 'feat/v1.0'
+          $platforms = @(
+            @{ os = 'windows-latest'; rid = 'win-x64'; library = 'tree-sitter-expressif.dll' }
+            @{ os = 'windows-11-arm'; rid = 'win-arm64'; library = 'tree-sitter-expressif.dll' }
+            @{ os = 'ubuntu-latest'; rid = 'linux-x64'; library = 'libtree-sitter-expressif.so' }
+            @{ os = 'ubuntu-24.04-arm'; rid = 'linux-arm64'; library = 'libtree-sitter-expressif.so' }
+          )
+          if ($includeMacOS) {
+            $platforms += @{ os = 'macos-15-intel'; rid = 'osx-x64'; library = 'libtree-sitter-expressif.dylib' }
+            $platforms += @{ os = 'macos-26'; rid = 'osx-arm64'; library = 'libtree-sitter-expressif.dylib' }
+          }
+          "matrix=$($platforms | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
+          "include_macos=$($includeMacOS.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+
       - name: Set up .NET
+        if: github.event_name != 'pull_request' || (github.base_ref != 'feat/v1.0' && github.head_ref != 'feat/v1.0')
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
       - name: Install GitVersion
+        if: github.event_name != 'pull_request' || (github.base_ref != 'feat/v1.0' && github.head_ref != 'feat/v1.0')
         shell: pwsh
         run: ./install-gitversion.ps1 -ToolPath (Join-Path $env:RUNNER_TEMP 'expressif-syntax-gitversion')
 
@@ -42,17 +66,46 @@ jobs:
         id: gitversion
         shell: pwsh
         run: |
+          # A synthetic merge into the v1 development line is validated
+          # with a unique, unpublished package version. Real release branches
+          # still use GitVersion and the existing publication policy.
+          if ($env:GITHUB_EVENT_NAME -eq 'pull_request' -and
+              ($env:GITHUB_BASE_REF -eq 'feat/v1.0' -or $env:GITHUB_HEAD_REF -eq 'feat/v1.0')) {
+            "semver=1.0.0-pr.$env:GITHUB_RUN_ID" >> $env:GITHUB_OUTPUT
+            "patch=0" >> $env:GITHUB_OUTPUT
+            return
+          }
+          $promotion = ./scripts/Get-ReleasePromotionVersion.ps1 -TargetVersion '1.0.0'
+          if ($promotion) {
+            "semver=$promotion" >> $env:GITHUB_OUTPUT
+            "patch=0" >> $env:GITHUB_OUTPUT
+            return
+          }
           $versionJson = dotnet-gitversion /output json
           if ($LASTEXITCODE -ne 0) {
+            Write-Output $versionJson
             throw 'Failed to calculate the Expressif.Syntax version.'
           }
           $version = $versionJson | ConvertFrom-Json
           "semver=$($version.SemVer)" >> $env:GITHUB_OUTPUT
           "patch=$($version.Patch)" >> $env:GITHUB_OUTPUT
 
+      - name: Verify v1 beta version
+        if: github.ref == 'refs/heads/feat/v1.0'
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.gitversion.outputs.semVer }}
+        run: |
+          if ($env:VERSION -notmatch '^1\.0\.0-beta\.[1-9][0-9]*$') {
+            throw "Expected a 1.0.0-beta.N version on feat/v1.0, calculated '$env:VERSION'."
+          }
+          Write-Output "Validated v1 beta version $env:VERSION."
+
   parser:
     name: Test Tree-sitter parser
     runs-on: ubuntu-latest
+    outputs:
+      tree_sitter_ref: ${{ steps.tree-sitter.outputs.ref }}
 
     steps:
       - name: Check out repository
@@ -60,38 +113,30 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read locked Tree-sitter CLI version
+        id: tree-sitter
+        shell: pwsh
+        run: |
+          $lock = Get-Content package-lock.json -Raw | ConvertFrom-Json -AsHashtable
+          $version = $lock.packages.'node_modules/tree-sitter-cli'.version
+          "ref=v$version" >> $env:GITHUB_OUTPUT
+
       - name: Set up Tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ steps.tree-sitter.outputs.ref }}
 
       - name: Test parser
         uses: tree-sitter/parser-test-action@v3
 
   native:
     name: Build native library (${{ matrix.rid }})
-    needs: parser
+    needs: [parser, version]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-            library: tree-sitter-expressif.dll
-          - os: windows-11-arm
-            rid: win-arm64
-            library: tree-sitter-expressif.dll
-          - os: ubuntu-latest
-            rid: linux-x64
-            library: libtree-sitter-expressif.so
-          - os: ubuntu-24.04-arm
-            rid: linux-arm64
-            library: libtree-sitter-expressif.so
-          - os: macos-15-intel
-            rid: osx-x64
-            library: libtree-sitter-expressif.dylib
-          - os: macos-15
-            rid: osx-arm64
-            library: libtree-sitter-expressif.dylib
+        include: ${{ fromJSON(needs.version.outputs.native_matrix) }}
 
     steps:
       - name: Check out repository
@@ -101,12 +146,17 @@ jobs:
 
       - name: Set up Tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ needs.parser.outputs.tree_sitter_ref }}
 
       - name: Build native grammar library
         shell: pwsh
         run: |
           $outputDirectory = Join-Path 'native-assets' '${{ matrix.rid }}'
           New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
+          if ('${{ matrix.rid }}' -eq 'osx-arm64') {
+            $env:MACOSX_DEPLOYMENT_TARGET = '15.0'
+          }
           tree-sitter build -o (Join-Path $outputDirectory '${{ matrix.library }}') .
           if ($LASTEXITCODE -ne 0) { throw 'Native grammar build failed.' }
 
@@ -211,12 +261,14 @@ jobs:
           path: native-assets/linux-arm64
 
       - name: Download macOS x64 native grammar library
+        if: needs.version.outputs.include_macos == 'true'
         uses: actions/download-artifact@v8
         with:
           name: native-osx-x64
           path: native-assets/osx-x64
 
       - name: Download macOS ARM64 native grammar library
+        if: needs.version.outputs.include_macos == 'true'
         uses: actions/download-artifact@v8
         with:
           name: native-osx-arm64
@@ -228,6 +280,7 @@ jobs:
           ./scripts/Pack-NuGetPackage.ps1
           -Version '${{ needs.version.outputs.semver }}'
           -NativeAssetsDirectory 'native-assets'
+          -IncludeMacOSNativeAssets:('${{ needs.version.outputs.include_macos }}' -eq 'true')
 
       - name: Upload NuGet package
         uses: actions/upload-artifact@v7
@@ -243,19 +296,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-          - os: windows-11-arm
-            rid: win-arm64
-          - os: ubuntu-latest
-            rid: linux-x64
-          - os: ubuntu-24.04-arm
-            rid: linux-arm64
-          - os: macos-15-intel
-            rid: osx-x64
-          - os: macos-15
-            rid: osx-arm64
+        include: ${{ fromJSON(needs.version.outputs.native_matrix) }}
 
     steps:
       - name: Check out repository
@@ -342,8 +383,10 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: Publish patch-zero release
-    if: github.ref == 'refs/heads/main' && needs.version.outputs.patch == '0'
+    name: Publish release
+    if: >-
+      (github.ref == 'refs/heads/main' && needs.version.outputs.patch == '0') ||
+      (github.ref == 'refs/heads/feat/v1.0' && startsWith(needs.version.outputs.semver, '1.0.0-beta.'))
     needs: [version, collect]
     runs-on: ubuntu-latest
     permissions:
@@ -359,9 +402,11 @@ jobs:
           ref: ${{ github.sha }}
 
       # Every registry or release publication step must remain below this guard.
-      - name: Enforce main-only publication
+      - name: Enforce publication policy
+        env:
+          VERSION: ${{ needs.version.outputs.semver }}
         shell: pwsh
-        run: ./scripts/Assert-MainPublication.ps1
+        run: ./scripts/Assert-Publication.ps1
 
       - name: Download validated release packages
         uses: actions/download-artifact@v8
@@ -398,10 +443,19 @@ jobs:
             }
           }
 
+          $releaseOptions = @()
+          if ($env:GITHUB_REF -eq 'refs/heads/feat/v1.0') {
+            $releaseOptions += '--prerelease'
+            if ('${{ needs.version.outputs.include_macos }}' -ne 'true') {
+              $releaseOptions += @('--notes', 'This beta NuGet package includes Windows and Linux native grammar libraries (x64 and ARM64). macOS native libraries will return in a release with a validated macOS matrix.')
+            }
+          }
+
           gh release create $tag @assetPaths `
             --target $env:RELEASE_SHA `
             --title $tag `
-            --generate-notes
+            --generate-notes `
+            @releaseOptions
           if ($LASTEXITCODE -ne 0) { throw "GitHub release '$tag' creation failed." }
 
       - name: Log in to NuGet with trusted publishing

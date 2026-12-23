@@ -77,6 +77,34 @@ string `"#all"`. The syntax tree preserves its authored text and source span;
 binding it to an all-dimension runtime value remains the responsibility of an
 Expressif runtime.
 
+### Named expression documents
+
+A document may contain reusable named definitions followed by an optional entry expression. Empty and comment-only documents are also supported.
+
+```expressif
+%define normalize-name = trim | upper;
+%define :text! :> short-name(length -> :integer = 3) -> :text =
+    &normalize-name | first-chars(@length);
+
+"alphabet" | &short-name(5)
+```
+
+Use `ExpressifSyntax.ParseDocument(source)` to read definitions and the optional
+`EntryExpression` from the returned `SourceFileSyntax`. Definitions may declare
+parameters, default expressions, receiver contracts, tuple receiver components,
+and result contracts. The `!` modifier is preserved in each contract.
+`NamedInvocationSyntax` represents authored `&name` calls, and
+`NamedTupleReferenceSyntax` represents named tuple-component references such as
+`$length`. Numeric tuple references and the existing `$key` and `$value` pair
+accessors retain their established forms.
+
+Each definition and invocation retains its source text and span, including
+delimiters, with structural children in source order. The existing
+`ExpressifSyntax.Parse(source)` entry point accepts exactly one expression and
+reports a syntax error when document-level definitions are present. Definition
+and invocation resolution, contract enforcement and runtime evaluation are
+handled by consumers of the syntax tree.
+
 ### Structural access
 
 Expressif distinguishes record fields from elements of ordered values:
