@@ -12,7 +12,18 @@ public static class ExpressifSyntax
     };
 
     public static RootExpressionSyntax Parse(string source)
-        => ParseDocument(source).Expression;
+    {
+        var document = ParseDocument(source);
+        if (document.Definitions.Count != 0)
+        {
+            var definition = document.Definitions[0];
+            throw new ExpressifSyntaxException("A single expression cannot contain definitions.",
+                [new SyntaxError("named_definition", definition.Span, definition.Text, false)]);
+        }
+
+        return document.EntryExpression ?? throw new ExpressifSyntaxException("The source contains no expression.",
+            [new SyntaxError("root_expression", new SourceSpan(source.Length, 0), string.Empty, true)]);
+    }
 
     public static SourceFileSyntax ParseDocument(string source)
     {
@@ -31,24 +42,76 @@ public static class ExpressifSyntax
             throw new ExpressifSyntaxException("The source contains syntax errors.", errors);
         }
 
-        var expression = root.NamedChildren.FirstOrDefault(child => child.Type == "root_expression")
-            ?? throw Unknown(root);
-        if (expression.Type == "root_expression")
-            expression = SingleNamedChild(expression, "root_expression");
-
-        RootExpressionSyntax boundExpression = expression.Type switch
-        {
-            "open_expression" => BindOpen(expression),
-            "closed_expression" => BindClosed(expression),
-            _ => throw Unknown(expression),
-        };
+        var definitions = StructuralChildren(root)
+            .Where(child => child.Type == "named_definition")
+            .Select(BindNamedDefinition).ToArray();
+        var expression = root.NamedChildren.FirstOrDefault(child => child.Type == "root_expression");
+        var boundExpression = expression is null ? null : BindRootExpression(expression);
 
         var comments = Descendants(root)
             .Where(node => node.Type is "line_comment" or "block_comment")
             .Select(BindComment)
             .ToArray();
 
-        return new(new SourceSpan(0, source.Length), source, boundExpression, comments);
+        return new(new SourceSpan(0, source.Length), source, definitions, boundExpression, comments);
+    }
+
+    private static NamedDefinitionSyntax BindNamedDefinition(TsNode node)
+    {
+        var name = node.GetChildForField("name") ?? throw Unknown(node);
+        var body = node.GetChildForField("body") ?? throw Unknown(node);
+        var receiver = node.GetChildForField("receiver");
+        var parameters = node.GetChildForField("parameters");
+        var result = node.GetChildForField("result");
+        return new(Span(node), node.Text, name.Text, Span(name),
+            receiver is null ? null : BindDefinitionReceiver(receiver),
+            parameters is null ? [] : StructuralChildren(parameters).Select(BindDefinitionParameter).ToArray(),
+            parameters is not null,
+            result is null ? null : BindDefinitionContract(result),
+            BindRootExpression(body));
+    }
+
+    private static DefinitionReceiverSyntax BindDefinitionReceiver(TsNode node)
+    {
+        var contract = node.GetChildForField("contract");
+        return new(Span(node), node.Text, contract is null ? null : BindDefinitionContract(contract),
+            StructuralChildren(node).Where(child => child.Type == "definition_receiver_component")
+                .Select(BindDefinitionReceiverComponent).ToArray());
+    }
+
+    private static DefinitionReceiverComponentSyntax BindDefinitionReceiverComponent(TsNode node)
+    {
+        var name = node.GetChildForField("name") ?? throw Unknown(node);
+        var contract = node.GetChildForField("contract") ?? throw Unknown(node);
+        return new(Span(node), node.Text, name.Text, Span(name), BindDefinitionContract(contract));
+    }
+
+    private static DefinitionParameterSyntax BindDefinitionParameter(TsNode node)
+    {
+        var name = node.GetChildForField("name") ?? throw Unknown(node);
+        var contract = node.GetChildForField("contract");
+        var defaultValue = node.GetChildForField("default");
+        return new(Span(node), node.Text, name.Text, Span(name),
+            contract is null ? null : BindDefinitionContract(contract),
+            defaultValue is null ? null : BindExpression(defaultValue));
+    }
+
+    private static DefinitionContractSyntax BindDefinitionContract(TsNode node)
+    {
+        var type = node.GetChildForField("type") ?? throw Unknown(node);
+        return new(Span(node), node.Text, (TypeLiteralSyntax)BindValue(type),
+            node.GetChildForField("strict") is not null);
+    }
+
+    private static NamedInvocationSyntax BindNamedInvocation(TsNode node)
+    {
+        var name = node.GetChildForField("name") ?? throw Unknown(node);
+        var argumentList = StructuralChildren(node).FirstOrDefault(child => child.Type == "argument_list");
+        var arguments = argumentList is null
+            ? []
+            : StructuralChildren(argumentList).Select(BindArgument).ToArray();
+        return new(Span(node), node.Text, name.Text, Span(name),
+            node.GetChildForField("open") is not null, arguments);
     }
 
     private static CommentSyntax BindComment(TsNode node) => node.Type switch
@@ -71,7 +134,7 @@ public static class ExpressifSyntax
     private static OpenExpressionSyntax BindOpen(TsNode node)
     {
         var expressions = StructuralChildren(node).Select(BindExpression).ToArray();
-        var source = expressions.FirstOrDefault() is TupleProjectionSyntax or PairComponentAccessSyntax
+        var source = expressions.FirstOrDefault() is TupleProjectionSyntax or NamedTupleReferenceSyntax or PairComponentAccessSyntax
             ? expressions[0]
             : null;
         var pipeline = expressions.Skip(source is null ? 0 : 1).ToArray();
@@ -300,6 +363,8 @@ public static class ExpressifSyntax
         "binary_expression" => BindBinaryExpression(node),
         "conditional_expression" => BindConditionalExpression(node),
         "function_call" => BindFunctionCall(node),
+        "named_invocation" => BindNamedInvocation(node),
+        "named_tuple_reference" => new NamedTupleReferenceSyntax(Span(node), node.Text),
         "tuple_binding_shorthand" => BindTupleBindingShorthand(node),
         "guarded_expression" => BindGuardedExpression(node),
         "grouping_map_shorthand" => BindGroupingMapShorthand(node),

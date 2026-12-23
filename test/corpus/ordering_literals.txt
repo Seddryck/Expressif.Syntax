@@ -82,5 +82,6 @@ Unknown hash-prefixed token remains invalid
 
 ---
 
-(ERROR
-  (function_name))
+(source_file
+  (ERROR
+    (function_name)))

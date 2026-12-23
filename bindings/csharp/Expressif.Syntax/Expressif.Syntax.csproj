@@ -6,6 +6,7 @@
     <ExpressifGrammarLibrary Condition="$([MSBuild]::IsOSPlatform('Linux'))">libtree-sitter-expressif.so</ExpressifGrammarLibrary>
     <ExpressifGrammarLibrary Condition="$([MSBuild]::IsOSPlatform('OSX'))">libtree-sitter-expressif.dylib</ExpressifGrammarLibrary>
     <TreeSitterCli>tree-sitter</TreeSitterCli>
+    <IncludeMacOSNativeAssets Condition="'$(IncludeMacOSNativeAssets)' == ''">true</IncludeMacOSNativeAssets>
     <BuildNativeGrammar Condition="'$(BuildNativeGrammar)' == ''">true</BuildNativeGrammar>
     <TreeSitterCli Condition="$([MSBuild]::IsOSPlatform('Windows')) And Exists('$(MSBuildThisFileDirectory)..\..\..\node_modules\.bin\tree-sitter.cmd')">$(MSBuildThisFileDirectory)..\..\..\node_modules\.bin\tree-sitter.cmd</TreeSitterCli>
     <TreeSitterCli Condition="!$([MSBuild]::IsOSPlatform('Windows')) And Exists('$(MSBuildThisFileDirectory)../../../node_modules/.bin/tree-sitter')">$(MSBuildThisFileDirectory)../../../node_modules/.bin/tree-sitter</TreeSitterCli>
@@ -33,10 +34,12 @@
           PackagePath="runtimes/linux-arm64/native/"
           Visible="false" />
     <None Include="$(NativeAssetsDirectory)/osx-x64/libtree-sitter-expressif.dylib"
+          Condition="'$(IncludeMacOSNativeAssets)' == 'true'"
           Pack="true"
           PackagePath="runtimes/osx-x64/native/"
           Visible="false" />
     <None Include="$(NativeAssetsDirectory)/osx-arm64/libtree-sitter-expressif.dylib"
+          Condition="'$(IncludeMacOSNativeAssets)' == 'true'"
           Pack="true"
           PackagePath="runtimes/osx-arm64/native/"
           Visible="false" />
@@ -51,9 +54,9 @@
            Text="The Linux native grammar library was not found in '$(NativeAssetsDirectory)/linux-x64'." />
     <Error Condition="!Exists('$(NativeAssetsDirectory)/linux-arm64/libtree-sitter-expressif.so')"
            Text="The Linux ARM64 native grammar library was not found in '$(NativeAssetsDirectory)/linux-arm64'." />
-    <Error Condition="!Exists('$(NativeAssetsDirectory)/osx-x64/libtree-sitter-expressif.dylib')"
+    <Error Condition="'$(IncludeMacOSNativeAssets)' == 'true' And !Exists('$(NativeAssetsDirectory)/osx-x64/libtree-sitter-expressif.dylib')"
            Text="The macOS x64 native grammar library was not found in '$(NativeAssetsDirectory)/osx-x64'." />
-    <Error Condition="!Exists('$(NativeAssetsDirectory)/osx-arm64/libtree-sitter-expressif.dylib')"
+    <Error Condition="'$(IncludeMacOSNativeAssets)' == 'true' And !Exists('$(NativeAssetsDirectory)/osx-arm64/libtree-sitter-expressif.dylib')"
            Text="The macOS ARM64 native grammar library was not found in '$(NativeAssetsDirectory)/osx-arm64'." />
   </Target>
 

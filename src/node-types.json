@@ -32,6 +32,14 @@
         "named": true
       },
       {
+        "type": "named_invocation",
+        "named": true
+      },
+      {
+        "type": "named_tuple_reference",
+        "named": true
+      },
+      {
         "type": "pair_component_access",
         "named": true
       },
@@ -422,6 +430,14 @@
             "named": true
           },
           {
+            "type": "named_invocation",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "pair_component_access",
             "named": true
           },
@@ -479,6 +495,14 @@
           },
           {
             "type": "map_shorthand",
+            "named": true
+          },
+          {
+            "type": "named_invocation",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
             "named": true
           },
           {
@@ -565,6 +589,14 @@
           "named": true
         },
         {
+          "type": "named_invocation",
+          "named": true
+        },
+        {
+          "type": "named_tuple_reference",
+          "named": true
+        },
+        {
           "type": "pair_component_access",
           "named": true
         },
@@ -621,6 +653,14 @@
           },
           {
             "type": "map_shorthand",
+            "named": true
+          },
+          {
+            "type": "named_invocation",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
             "named": true
           },
           {
@@ -684,6 +724,14 @@
             "named": true
           },
           {
+            "type": "named_invocation",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "pair_component_access",
             "named": true
           },
@@ -741,6 +789,10 @@
             "named": true
           },
           {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "open_expression",
             "named": true
           },
@@ -788,6 +840,10 @@
           },
           {
             "type": "guarded_expression",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
             "named": true
           },
           {
@@ -892,6 +948,10 @@
             "named": true
           },
           {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "open_expression",
             "named": true
           },
@@ -917,6 +977,179 @@
           },
           {
             "type": "value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "definition_contract",
+    "named": true,
+    "fields": {
+      "strict": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "!",
+            "named": false
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_literal",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "definition_parameter",
+    "named": true,
+    "fields": {
+      "contract": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "definition_contract",
+            "named": true
+          }
+        ]
+      },
+      "default": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "closed_expression",
+            "named": true
+          },
+          {
+            "type": "conditional_expression",
+            "named": true
+          },
+          {
+            "type": "guarded_expression",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
+            "type": "open_expression",
+            "named": true
+          },
+          {
+            "type": "pair_component_access",
+            "named": true
+          },
+          {
+            "type": "parameterized_expression",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_projection",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "definition_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "definition_parameter_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "definition_parameter",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "definition_receiver",
+    "named": true,
+    "fields": {
+      "component": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "definition_receiver_component",
+            "named": true
+          }
+        ]
+      },
+      "contract": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "definition_contract",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "definition_receiver_component",
+    "named": true,
+    "fields": {
+      "contract": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "definition_contract",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "definition_name",
             "named": true
           }
         ]
@@ -1045,6 +1278,14 @@
           },
           {
             "type": "map_shorthand",
+            "named": true
+          },
+          {
+            "type": "named_invocation",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
             "named": true
           },
           {
@@ -1296,6 +1537,10 @@
             "named": true
           },
           {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "open_expression",
             "named": true
           },
@@ -1325,6 +1570,98 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "named_definition",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "root_expression",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "definition_name",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "definition_parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "receiver": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "definition_receiver",
+            "named": true
+          }
+        ]
+      },
+      "result": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "definition_contract",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "named_invocation",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "definition_name",
+            "named": true
+          }
+        ]
+      },
+      "open": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "argument_list",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1423,6 +1760,10 @@
         "required": true,
         "types": [
           {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "tuple_projection",
             "named": true
           },
@@ -1480,6 +1821,10 @@
         },
         {
           "type": "guarded_expression",
+          "named": true
+        },
+        {
+          "type": "named_tuple_reference",
           "named": true
         },
         {
@@ -1856,9 +2201,13 @@
     "root": true,
     "fields": {},
     "children": {
-      "multiple": false,
-      "required": true,
+      "multiple": true,
+      "required": false,
       "types": [
+        {
+          "type": "named_definition",
+          "named": true
+        },
         {
           "type": "root_expression",
           "named": true
@@ -1888,6 +2237,10 @@
           },
           {
             "type": "guarded_expression",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
             "named": true
           },
           {
@@ -2216,6 +2569,14 @@
             "named": true
           },
           {
+            "type": "named_invocation",
+            "named": true
+          },
+          {
+            "type": "named_tuple_reference",
+            "named": true
+          },
+          {
             "type": "null_literal",
             "named": true
           },
@@ -2300,6 +2661,11 @@
         ]
       }
     }
+  },
+  {
+    "type": "unary_operator",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "unquoted_argument_name",
@@ -2476,6 +2842,10 @@
     }
   },
   {
+    "type": "!",
+    "named": false
+  },
+  {
     "type": "!{",
     "named": false
   },
@@ -2513,6 +2883,14 @@
   },
   {
     "type": "$",
+    "named": false
+  },
+  {
+    "type": "%define",
+    "named": false
+  },
+  {
+    "type": "&",
     "named": false
   },
   {
@@ -2592,7 +2970,15 @@
     "named": false
   },
   {
+    "type": ";",
+    "named": false
+  },
+  {
     "type": "<?",
+    "named": false
+  },
+  {
+    "type": "=",
     "named": false
   },
   {
@@ -2661,6 +3047,10 @@
     "named": true
   },
   {
+    "type": "definition_name",
+    "named": true
+  },
+  {
     "type": "double_quoted_content",
     "named": true
   },
@@ -2694,6 +3084,10 @@
     "named": true
   },
   {
+    "type": "named_tuple_reference",
+    "named": true
+  },
+  {
     "type": "null_literal",
     "named": true
   },
@@ -2723,10 +3117,6 @@
   },
   {
     "type": "type_literal",
-    "named": true
-  },
-  {
-    "type": "unary_operator",
     "named": true
   },
   {

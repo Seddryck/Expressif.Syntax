@@ -10,11 +10,13 @@
 const ordinaryExpression = ($) => choice(
   $.control_flow_call,
   $.function_call,
+  $.named_invocation,
   $.tuple_binding_shorthand,
   $.map_shorthand,
   $.grouping_map_shorthand,
   $.tuple_projection,
   prec(-1, $.pair_component_access),
+  $.named_tuple_reference,
   $.parenthesized_expression,
 );
 
@@ -57,7 +59,66 @@ export default grammar({
   ],
 
   rules: {
-    source_file: ($) => $.root_expression,
+    source_file: ($) => optional(choice(
+      $.root_expression,
+      seq(repeat1($.named_definition), optional($.root_expression)),
+    )),
+
+    named_definition: ($) => seq(
+      "%define",
+      optional(seq(field("receiver", $.definition_receiver), ":>")),
+      field("name", $.definition_name),
+      optional(field("parameters", $.definition_parameter_list)),
+      optional(seq("->", field("result", $.definition_contract))),
+      "=",
+      field("body", $.root_expression),
+      ";",
+    ),
+
+    definition_name: (_) => token(prec(-2, /[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*/)),
+
+    definition_receiver: ($) => choice(
+      field("contract", $.definition_contract),
+      seq(
+        "(",
+        field("component", $.definition_receiver_component),
+        repeat1(seq(",", field("component", $.definition_receiver_component))),
+        ")",
+      ),
+    ),
+
+    definition_receiver_component: ($) => seq(
+      field("name", $.definition_name),
+      "->",
+      field("contract", $.definition_contract),
+    ),
+
+    definition_parameter_list: ($) => seq(
+      "(",
+      optional(seq($.definition_parameter, repeat(seq(",", $.definition_parameter)))),
+      ")",
+    ),
+
+    definition_parameter: ($) => seq(
+      field("name", $.definition_name),
+      optional(seq("->", field("contract", $.definition_contract))),
+      optional(seq("=", field("default", $._argument_value))),
+    ),
+
+    definition_contract: ($) => seq(
+      field("type", $.type_literal),
+      optional(field("strict", "!")),
+    ),
+
+    named_invocation: ($) => seq(
+      "&",
+      field("name", alias(token.immediate(prec(-2, /[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*/)), $.definition_name)),
+      optional(seq(
+        field("open", "("),
+        optional(choice($.argument_list, alias($._trailing_argument_list, $.argument_list))),
+        ")",
+      )),
+    ),
 
     line_comment: (_) => token(prec(-1, seq("//", /[^\r\n]*/))),
 
@@ -221,10 +282,12 @@ export default grammar({
       $.unary_expression,
       $.control_flow_call,
       $.function_call,
+      $.named_invocation,
       $.tuple_binding_shorthand,
       prec(1, $.record_access),
       $.tuple_projection,
       $.pair_component_access,
+      $.named_tuple_reference,
       alias($._parenthesized_pipeline_expression, $.parenthesized_expression),
     ),
 
@@ -273,7 +336,9 @@ export default grammar({
       ),
     ),
 
-    pair_component_access: (_) => /\$(?:key|value)/,
+    pair_component_access: (_) => token(prec(1, /\$(?:key|value)/)),
+
+    named_tuple_reference: (_) => token(prec(1, /\$[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*/)),
 
     // Tilde binds a function name, never a call or an arbitrary expression.
     // Scanner lookahead enforces adjacency even across named comment extras.
@@ -329,6 +394,7 @@ export default grammar({
       $.value,
       $.tuple_projection,
       $.pair_component_access,
+      $.named_tuple_reference,
       $.parameterized_expression,
       $.parenthesized_expression,
       $.guarded_expression,
@@ -371,6 +437,7 @@ export default grammar({
       $.value,
       $.tuple_projection,
       $.pair_component_access,
+      $.named_tuple_reference,
       alias($._nested_open_expression, $.open_expression),
       $.parameterized_expression,
       $.parenthesized_expression,
@@ -395,11 +462,11 @@ export default grammar({
         repeat(seq("|", $._pipeline_stage)),
       ),
       seq(
-        choice($.control_flow_call, $.function_call, $.tuple_binding_shorthand),
+        choice($.control_flow_call, $.function_call, $.named_invocation, $.tuple_binding_shorthand),
         repeat(seq("|", $._pipeline_stage)),
       ),
       seq(
-        $.tuple_projection,
+        choice($.tuple_projection, $.named_tuple_reference),
         "|",
         $._pipeline_stage,
         repeat(seq("|", $._pipeline_stage)),
@@ -464,7 +531,7 @@ export default grammar({
 
     parameterized_expression: ($) => prec.dynamic(3, seq(
       "{",
-      field("source", choice($.value, $.tuple_projection)),
+      field("source", choice($.value, $.tuple_projection, $.named_tuple_reference)),
       "|",
       field("expression", $.open_expression),
       "}",
