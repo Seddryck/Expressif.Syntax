@@ -131,7 +131,7 @@ jobs:
           - os: macos-15-intel
             rid: osx-x64
             library: libtree-sitter-expressif.dylib
-          - os: macos-15
+          - os: macos-26
             rid: osx-arm64
             library: libtree-sitter-expressif.dylib
 
@@ -151,6 +151,9 @@ jobs:
         run: |
           $outputDirectory = Join-Path 'native-assets' '${{ matrix.rid }}'
           New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
+          if ('${{ matrix.rid }}' -eq 'osx-arm64') {
+            $env:MACOSX_DEPLOYMENT_TARGET = '15.0'
+          }
           tree-sitter build -o (Join-Path $outputDirectory '${{ matrix.library }}') .
           if ($LASTEXITCODE -ne 0) { throw 'Native grammar build failed.' }
 
@@ -298,7 +301,7 @@ jobs:
             rid: linux-arm64
           - os: macos-15-intel
             rid: osx-x64
-          - os: macos-15
+          - os: macos-26
             rid: osx-arm64
 
     steps:
