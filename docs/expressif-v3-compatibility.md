@@ -25,3 +25,13 @@ configuration. It checks full-source parsing and construction of the managed
 syntax tree without evaluating the expressions. Expression-valued parameters
 under other method signatures and runtime-generated expressions require
 additional consumer integration validation.
+
+## Promoting Syntax 1.0
+
+Publish and validate the beta from `feat/v1.0` using the existing release
+workflow before promoting the release line to `main` with a merge commit.
+The first merge that introduces the tagged 1.0 beta lineage to `main` selects
+stable version `1.0.0`; subsequent releases continue using GitVersion. This
+avoids a second major increment from the beta history. Pull request validation
+packages use a unique unpublished prerelease version and retain the same
+native-package consumption checks.

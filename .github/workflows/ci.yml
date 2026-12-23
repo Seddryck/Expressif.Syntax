@@ -31,13 +31,13 @@ jobs:
           persist-credentials: false
 
       - name: Set up .NET
-        if: github.event_name != 'pull_request' || github.base_ref != 'feat/v1.0'
+        if: github.event_name != 'pull_request' || (github.base_ref != 'feat/v1.0' && github.head_ref != 'feat/v1.0')
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
       - name: Install GitVersion
-        if: github.event_name != 'pull_request' || github.base_ref != 'feat/v1.0'
+        if: github.event_name != 'pull_request' || (github.base_ref != 'feat/v1.0' && github.head_ref != 'feat/v1.0')
         shell: pwsh
         run: ./install-gitversion.ps1 -ToolPath (Join-Path $env:RUNNER_TEMP 'expressif-syntax-gitversion')
 
@@ -48,8 +48,15 @@ jobs:
           # A synthetic merge into the v1 development line is validated
           # with a unique, unpublished package version. Real release branches
           # still use GitVersion and the existing publication policy.
-          if ($env:GITHUB_EVENT_NAME -eq 'pull_request' -and $env:GITHUB_BASE_REF -eq 'feat/v1.0') {
+          if ($env:GITHUB_EVENT_NAME -eq 'pull_request' -and
+              ($env:GITHUB_BASE_REF -eq 'feat/v1.0' -or $env:GITHUB_HEAD_REF -eq 'feat/v1.0')) {
             "semver=1.0.0-pr.$env:GITHUB_RUN_ID" >> $env:GITHUB_OUTPUT
+            "patch=0" >> $env:GITHUB_OUTPUT
+            return
+          }
+          $promotion = ./scripts/Get-ReleasePromotionVersion.ps1 -TargetVersion '1.0.0'
+          if ($promotion) {
+            "semver=$promotion" >> $env:GITHUB_OUTPUT
             "patch=0" >> $env:GITHUB_OUTPUT
             return
           }
