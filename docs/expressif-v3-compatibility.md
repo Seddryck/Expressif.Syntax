@@ -35,3 +35,5 @@ stable version `1.0.0`; subsequent releases continue using GitVersion. This
 avoids a second major increment from the beta history. Pull request validation
 packages use a unique unpublished prerelease version and retain the same
 native-package consumption checks.
+
+The 1.0 beta validation and publication matrix temporarily includes Windows and Linux x64 and ARM64. The stable release on main retains the full macOS build and test matrix.

@@ -22,6 +22,8 @@ jobs:
     outputs:
       patch: ${{ steps.gitversion.outputs.patch }}
       semver: ${{ steps.gitversion.outputs.semver }}
+      native_matrix: ${{ steps.platforms.outputs.matrix }}
+      include_macos: ${{ steps.platforms.outputs.include_macos }}
 
     steps:
       - name: Check out repository history
@@ -29,6 +31,25 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Select package platforms
+        id: platforms
+        shell: pwsh
+        run: |
+          $includeMacOS = $env:GITHUB_REF -ne 'refs/heads/feat/v1.0' -and
+            $env:GITHUB_BASE_REF -ne 'feat/v1.0'
+          $platforms = @(
+            @{ os = 'windows-latest'; rid = 'win-x64'; library = 'tree-sitter-expressif.dll' }
+            @{ os = 'windows-11-arm'; rid = 'win-arm64'; library = 'tree-sitter-expressif.dll' }
+            @{ os = 'ubuntu-latest'; rid = 'linux-x64'; library = 'libtree-sitter-expressif.so' }
+            @{ os = 'ubuntu-24.04-arm'; rid = 'linux-arm64'; library = 'libtree-sitter-expressif.so' }
+          )
+          if ($includeMacOS) {
+            $platforms += @{ os = 'macos-15-intel'; rid = 'osx-x64'; library = 'libtree-sitter-expressif.dylib' }
+            $platforms += @{ os = 'macos-26'; rid = 'osx-arm64'; library = 'libtree-sitter-expressif.dylib' }
+          }
+          "matrix=$($platforms | ConvertTo-Json -Compress)" >> $env:GITHUB_OUTPUT
+          "include_macos=$($includeMacOS.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
 
       - name: Set up .NET
         if: github.event_name != 'pull_request' || (github.base_ref != 'feat/v1.0' && github.head_ref != 'feat/v1.0')
@@ -110,30 +131,12 @@ jobs:
 
   native:
     name: Build native library (${{ matrix.rid }})
-    needs: parser
+    needs: [parser, version]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-            library: tree-sitter-expressif.dll
-          - os: windows-11-arm
-            rid: win-arm64
-            library: tree-sitter-expressif.dll
-          - os: ubuntu-latest
-            rid: linux-x64
-            library: libtree-sitter-expressif.so
-          - os: ubuntu-24.04-arm
-            rid: linux-arm64
-            library: libtree-sitter-expressif.so
-          - os: macos-15-intel
-            rid: osx-x64
-            library: libtree-sitter-expressif.dylib
-          - os: macos-26
-            rid: osx-arm64
-            library: libtree-sitter-expressif.dylib
+        include: ${{ fromJSON(needs.version.outputs.native_matrix) }}
 
     steps:
       - name: Check out repository
@@ -258,12 +261,14 @@ jobs:
           path: native-assets/linux-arm64
 
       - name: Download macOS x64 native grammar library
+        if: needs.version.outputs.include_macos == 'true'
         uses: actions/download-artifact@v8
         with:
           name: native-osx-x64
           path: native-assets/osx-x64
 
       - name: Download macOS ARM64 native grammar library
+        if: needs.version.outputs.include_macos == 'true'
         uses: actions/download-artifact@v8
         with:
           name: native-osx-arm64
@@ -275,6 +280,7 @@ jobs:
           ./scripts/Pack-NuGetPackage.ps1
           -Version '${{ needs.version.outputs.semver }}'
           -NativeAssetsDirectory 'native-assets'
+          -IncludeMacOSNativeAssets:('${{ needs.version.outputs.include_macos }}' -eq 'true')
 
       - name: Upload NuGet package
         uses: actions/upload-artifact@v7
@@ -290,19 +296,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-          - os: windows-11-arm
-            rid: win-arm64
-          - os: ubuntu-latest
-            rid: linux-x64
-          - os: ubuntu-24.04-arm
-            rid: linux-arm64
-          - os: macos-15-intel
-            rid: osx-x64
-          - os: macos-26
-            rid: osx-arm64
+        include: ${{ fromJSON(needs.version.outputs.native_matrix) }}
 
     steps:
       - name: Check out repository
@@ -452,6 +446,9 @@ jobs:
           $releaseOptions = @()
           if ($env:GITHUB_REF -eq 'refs/heads/feat/v1.0') {
             $releaseOptions += '--prerelease'
+            if ('${{ needs.version.outputs.include_macos }}' -ne 'true') {
+              $releaseOptions += @('--notes', 'This beta NuGet package includes Windows and Linux native grammar libraries (x64 and ARM64). macOS native libraries will return in a release with a validated macOS matrix.')
+            }
           }
 
           gh release create $tag @assetPaths `
