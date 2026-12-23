@@ -35,6 +35,9 @@ export default grammar({
     $._binding_postfix_name,
     $._tagged_record_name,
     $._boolean_operator,
+    $.date_literal,
+    $.date_time_literal,
+    $.time_literal,
   ],
 
   supertypes: ($) => [
@@ -863,10 +866,5 @@ export default grammar({
       $.time_literal,
     ),
 
-    date_literal: (_) => /#"[0-9]{4}-[0-9]{2}-[0-9]{2}"/,
-
-    date_time_literal: (_) => /#"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}"/,
-
-    time_literal: (_) => /#"[0-9]{2}:[0-9]{2}:[0-9]{2}"/,
   },
 });
