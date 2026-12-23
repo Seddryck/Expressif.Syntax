@@ -421,9 +421,10 @@ T(1)
 
 ---
 
-(ERROR
-  (tuple_element
-    (numeric_literal)))
+(source_file
+  (ERROR
+    (tuple_element
+      (numeric_literal))))
 
 ==================
 Compound reports missing closing delimiter

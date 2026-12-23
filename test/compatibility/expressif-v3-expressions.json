@@ -1,0 +1,3650 @@
+{
+  "revision": "b34affbf4bfb9e8313a424804fd0a58f6a2492c0",
+  "cases": [
+    {
+      "id": "conformance/functions/array/adjacent.yaml:adjacent.explicit-binding.direction",
+      "source": "adjacent(~subtract)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.special.null",
+      "source": "array()"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.special.empty",
+      "source": "array(@_)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.single",
+      "source": "array(1)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.multiple",
+      "source": "array(1, 2, 3)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.heterogeneous",
+      "source": "array(1, \"a\", #true)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.expression",
+      "source": "array(add(1, 2))"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.spread",
+      "source": "array(1, ...{2, 3}, 4)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.empty-spread",
+      "source": "array(1, ...{}, 2)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.multiple-spreads",
+      "source": "array(...{1, 2}, ...{3, 4})"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.nested-without-spread",
+      "source": "array(1, ...{2, {3, 4}}, 5)"
+    },
+    {
+      "id": "conformance/functions/array/array.yaml:array.valid.variadic-values.array.record",
+      "source": "array(record(year:=2024, total:=100))"
+    },
+    {
+      "id": "conformance/functions/array/chunk-while.yaml:chunk-while.explicit-binding.direction",
+      "source": "chunk-while($1 | subtract($0 | last) | less-than(2))"
+    },
+    {
+      "id": "conformance/functions/array/closest-by.yaml:closest-by.selection.derived",
+      "source": "closest-by(absolute, 3)"
+    },
+    {
+      "id": "conformance/functions/array/closest-by.yaml:closest-by.selection.empty",
+      "source": "closest-by(absolute, 3)"
+    },
+    {
+      "id": "conformance/functions/array/closest-by.yaml:closest-by.selection.nulls",
+      "source": "closest-by(absolute, 3)"
+    },
+    {
+      "id": "conformance/functions/array/closest-by.yaml:closest-by.selection.skip-null",
+      "source": "closest-by(absolute, 3)"
+    },
+    {
+      "id": "conformance/functions/array/closest-by.yaml:closest-by.selection.non-array",
+      "source": "closest-by(absolute, 3)"
+    },
+    {
+      "id": "conformance/functions/array/closest-by.yaml:closest-by.selection.record",
+      "source": "{{id := 1, bar := 10}, {id := 2, bar := 30}, {id := 3, bar := 30}} | closest-by(.bar, 32) | .id"
+    },
+    {
+      "id": "conformance/functions/array/filter.yaml:filter.valid.dictionary.pair-values",
+      "source": "!{\"BE\" => 100, \"FR\" => 80, \"DE\" => 120} | filter($value | greater-than(90))"
+    },
+    {
+      "id": "conformance/functions/array/filter.yaml:filter.valid.dictionary.pair-keys",
+      "source": "!{\"BE\" => 100, \"FR\" => 80} | filter($key | is-equivalent-to(\"FR\")) | map($value)"
+    },
+    {
+      "id": "conformance/functions/array/filter.yaml:filter.valid.dictionary.empty",
+      "source": "!{} | filter($value | greater-than(90))"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.records.order",
+      "source": "flat-map(.orders)"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.array.nested",
+      "source": "flat-map(.orders)"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.array.null-elements",
+      "source": "flat-map(.orders)"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.array.empty-source",
+      "source": "flat-map(.orders)"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.array.empty-results",
+      "source": "flat-map(.orders)"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.text.tokenize",
+      "source": "flat-map(tokenize(\" \"))"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.records.nested-map",
+      "source": "flat-map(.orders |> .amount) | sum"
+    },
+    {
+      "id": "conformance/functions/array/flat-map.yaml:flat-map.expression.records.named",
+      "source": "flat-map(expression := .orders)"
+    },
+    {
+      "id": "conformance/functions/array/group-by.yaml:group-by.valid.scalar.first-seen-order",
+      "source": "{{name := \"Alice\", country := \"BE\"}, {name := \"Charlie\", country := \"FR\"}, {name := \"Bob\", country := \"BE\"}} | group-by(.country)"
+    },
+    {
+      "id": "conformance/functions/array/group-by.yaml:group-by.valid.scalar.first-tuple-position",
+      "source": "{T(\"BE\", 2025, 16), T(\"BE\", 2026, 17), T(\"FR\", 2025, 30), T(\"FR\", 2026, 33)} | group-by($0)"
+    },
+    {
+      "id": "conformance/functions/array/group-by.yaml:group-by.valid.scalar.second-tuple-position",
+      "source": "{T(\"BE\", 2025, 16), T(\"BE\", 2026, 17), T(\"FR\", 2025, 30), T(\"FR\", 2026, 33)} | group-by($1)"
+    },
+    {
+      "id": "conformance/functions/array/group-by.yaml:group-by.valid.scalar.third-tuple-position",
+      "source": "{T(\"BE\", 2025, 16), T(\"BE\", 2026, 16), T(\"FR\", 2025, 30), T(\"FR\", 2026, 30)} | group-by($2)"
+    },
+    {
+      "id": "conformance/functions/array/group-by.yaml:group-by.valid.tuple.multiple-expressions",
+      "source": "{{country := \"BE\", province := \" west \"}, {country := \"BE\", province := \"west\"}} | group-by(.country, .province | trim)"
+    },
+    {
+      "id": "conformance/functions/array/group-by.yaml:group-by.valid.empty.array",
+      "source": "{} | group-by(@_)"
+    },
+    {
+      "id": "conformance/functions/array/group.yaml:group.valid.stable.scalar-keys",
+      "source": "{(\"BE\" => \"Alice\"), (\"FR\" => \"Charlie\"), (\"BE\" => \"Bob\")} | group"
+    },
+    {
+      "id": "conformance/functions/array/group.yaml:group.valid.stable.null-keys",
+      "source": "{(#null => 1), (\"BE\" => 2), (#null => 3)} | group"
+    },
+    {
+      "id": "conformance/functions/array/group.yaml:group.valid.stable.empty",
+      "source": "{} | group"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.ordering",
+      "source": "{1, 2, 2, 4} | join-full({3, 2, 1, 2, 5}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.empty-left",
+      "source": "{} | join-full({1}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.empty-right",
+      "source": "{1} | join-full({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.empty-both",
+      "source": "{} | join-full({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.null-keys",
+      "source": "{#null, 1} | join-full({#null, 2}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.grouping",
+      "source": "{1, 2} | join-full(#{(1 => {\"A\", \"B\"}), (3 => {\"C\"}), (2 => {})}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.dictionary",
+      "source": "{1, 2} | join-full(!{(1 => #null), (3 => \"C\")}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.composite",
+      "source": "{T(1, 2)} | join-full({T(1, 2)}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.asymmetric",
+      "source": "{{customer-id := 1}} | join-full({{id := 1}}, .customer-id, .id)"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.named",
+      "source": "{{customer-id := 1}} | join-full(right-key := .id, left-key := .customer-id, right := {{id := 1}})"
+    },
+    {
+      "id": "conformance/functions/array/join-full.yaml:join-full.valid.group-by",
+      "source": "{1} | join-full({1, 1} | group-by(@_), @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.ordering",
+      "source": "{1, 2, 2, 4} | join-left({3, 2, 1, 2, 5}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.empty-left",
+      "source": "{} | join-left({1}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.empty-right",
+      "source": "{1} | join-left({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.empty-both",
+      "source": "{} | join-left({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.null-keys",
+      "source": "{#null, 1} | join-left({#null, 2}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.grouping",
+      "source": "{1, 2} | join-left(#{(1 => {\"A\", \"B\"}), (3 => {\"C\"}), (2 => {})}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.dictionary",
+      "source": "{1, 2} | join-left(!{(1 => #null), (3 => \"C\")}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.composite",
+      "source": "{T(1, 2)} | join-left({T(1, 2)}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.asymmetric",
+      "source": "{{customer-id := 1}} | join-left({{id := 1}}, .customer-id, .id)"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.named",
+      "source": "{{customer-id := 1}} | join-left(right-key := .id, left-key := .customer-id, right := {{id := 1}})"
+    },
+    {
+      "id": "conformance/functions/array/join-left.yaml:join-left.valid.group-by",
+      "source": "{1} | join-left({1, 1} | group-by(@_), @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.ordering",
+      "source": "{1, 2, 2, 4} | join-right({3, 2, 1, 2, 5}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.empty-left",
+      "source": "{} | join-right({1}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.empty-right",
+      "source": "{1} | join-right({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.empty-both",
+      "source": "{} | join-right({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.null-keys",
+      "source": "{#null, 1} | join-right({#null, 2}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.grouping",
+      "source": "{1, 2} | join-right(#{(1 => {\"A\", \"B\"}), (3 => {\"C\"}), (2 => {})}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.dictionary",
+      "source": "{1, 2} | join-right(!{(1 => #null), (3 => \"C\")}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.composite",
+      "source": "{T(1, 2)} | join-right({T(1, 2)}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.asymmetric",
+      "source": "{{customer-id := 1}} | join-right({{id := 1}}, .customer-id, .id)"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.named",
+      "source": "{{customer-id := 1}} | join-right(right-key := .id, left-key := .customer-id, right := {{id := 1}})"
+    },
+    {
+      "id": "conformance/functions/array/join-right.yaml:join-right.valid.group-by",
+      "source": "{1} | join-right({1, 1} | group-by(@_), @_)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.array.shared-key-and-duplicates",
+      "source": "{{id := 1}, {id := 2}, {id := 3}} | join({{id := 1, order := \"A\"}, {id := 1, order := \"B\"}, {id := 3, order := \"C\"}}, .id)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.array.asymmetric-keys",
+      "source": "{{customer-id := 2}, {customer-id := 1}} | join({{id := 1, name := \"A\"}, {id := 2, name := \"B\"}}, .customer-id, .id)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.array.composite-key",
+      "source": "{{country := \"BE\", year := 2025}} | join({{country := \"BE\", year := 2025, name := \"A\"}, {country := \"BE\", year := 2026, name := \"B\"}}, T(.country, .year))"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.array.named-keys",
+      "source": "{{customer-id := 1}} | join(left-key := .customer-id, right := {{id := 1, name := \"A\"}}, right-key := .id)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.grouping.duplicate-values",
+      "source": "{1, 2} | join(#{(1 => {\"A\", \"B\"})}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.grouping.group-by-pipeline",
+      "source": "{{id := 1}, {id := 2}} | join({{customer-id := 1, order := \"A\"}, {customer-id := 1, order := \"B\"}} | group-by(.customer-id), .id)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.dictionary.single-value",
+      "source": "{1, 2} | join(!{(1 => \"A\")}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.empty.left-array",
+      "source": "{} | join({1}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/join.yaml:join.valid.empty.right-array",
+      "source": "{1} | join({}, @_)"
+    },
+    {
+      "id": "conformance/functions/array/key.yaml:key.valid.scalar.record-field",
+      "source": "key(.country)"
+    },
+    {
+      "id": "conformance/functions/array/key.yaml:key.valid.scalar.null",
+      "source": "key(.country)"
+    },
+    {
+      "id": "conformance/functions/array/key.yaml:key.valid.tuple.multiple-expressions",
+      "source": "key(.country, .name | lower)"
+    },
+    {
+      "id": "conformance/functions/array/map-over.yaml:map-over.explicit-binding.direction",
+      "source": "map-over(subtract~, {10, 11})"
+    },
+    {
+      "id": "conformance/functions/array/map-with.yaml:map-with.explicit-binding.direction",
+      "source": "map-with(~subtract, {10, 11})"
+    },
+    {
+      "id": "conformance/functions/array/map.yaml:map.valid.dictionary.ordered-pairs",
+      "source": "!{\"BE\" => 100, \"FR\" => 80} | map(tuple($key, $value))"
+    },
+    {
+      "id": "conformance/functions/array/map.yaml:map.valid.dictionary.mixed-keys-and-null-values",
+      "source": "!{2025 => #null, \"BE\" => {1, 2}, #null => 42} | map(pair($key, $value))"
+    },
+    {
+      "id": "conformance/functions/array/map.yaml:map.valid.dictionary.empty",
+      "source": "!{} | map($value)"
+    },
+    {
+      "id": "conformance/functions/array/map.yaml:map.valid.dictionary.record-projection",
+      "source": "!{\"BE\" => 100, \"FR\" => 80} | map(record(country := $key, amount := $value))"
+    },
+    {
+      "id": "conformance/functions/array/map.yaml:map.valid.dictionary.nested-record-projection",
+      "source": "!{\"BE\" => !{\"sales\" => 100, \"tax\" => #null}} | map(record(country := $key, ...($value | from-pairs)))"
+    },
+    {
+      "id": "conformance/functions/array/map.yaml:map.valid.dictionary.shared-array-traversal",
+      "source": "!{\"BE\" => 100, \"FR\" => 80} | reverse | map($key)"
+    },
+    {
+      "id": "conformance/functions/array/max-by.yaml:max-by.selection.derived",
+      "source": "max-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/max-by.yaml:max-by.selection.empty",
+      "source": "max-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/max-by.yaml:max-by.selection.nulls",
+      "source": "max-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/max-by.yaml:max-by.selection.skip-null",
+      "source": "max-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/max-by.yaml:max-by.selection.non-array",
+      "source": "max-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/max-by.yaml:max-by.selection.record",
+      "source": "{{id := 1, bar := 10}, {id := 2, bar := 30}, {id := 3, bar := 30}} | max-by(.bar) | .id"
+    },
+    {
+      "id": "conformance/functions/array/min-by.yaml:min-by.selection.derived",
+      "source": "min-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/min-by.yaml:min-by.selection.empty",
+      "source": "min-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/min-by.yaml:min-by.selection.nulls",
+      "source": "min-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/min-by.yaml:min-by.selection.skip-null",
+      "source": "min-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/min-by.yaml:min-by.selection.non-array",
+      "source": "min-by(absolute)"
+    },
+    {
+      "id": "conformance/functions/array/min-by.yaml:min-by.selection.record",
+      "source": "{{id := 1, bar := 10}, {id := 2, bar := 30}, {id := 3, bar := 30}} | min-by(.bar) | .id"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.sales",
+      "source": "{{country := \"BE\", year := 2025, amount := 30}, {country := \"BE\", year := 2025, amount := 70}, {country := \"BE\", year := 2026, amount := 120}, {country := \"FR\", year := 2025, amount := 80}, {country := \"FR\", year := 2026, amount := 90}} | pivot(.country, .year, summarize(|> .amount | sum))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.sparse.order",
+      "source": "{{r := \"FR\", c := \"b\"}, {r := \"BE\", c := \"a\"}, {r := \"FR\", c := \"a\"}, {r := \"FR\", c := \"b\"}} | pivot(.r, .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.named",
+      "source": "{{r := \"BE\", c := \"a\", v := 3}} | pivot(summary := summarize(|> .v | first), column := .c, row := .r)"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.against",
+      "source": "{{r := \"BE\", c := \"a\", v := 2}, {r := \"BE\", c := \"b\", v := 4}} | pivot(.r, .c, summarize-against(count, count, divide~))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.custom.dictionary.order",
+      "source": "{{r := \"BE\", c := \"a\"}, {r := \"FR\", c := \"b\"}} | pivot(.r, .c, !{(T(\"FR\", \"b\") => 42), (T(\"BE\", \"a\") => #null)})"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.two.dimensions",
+      "source": "{{country := \"BE\", category := \"Retail\", year := 2025, amount := 30}, {country := \"BE\", category := \"Retail\", year := 2025, amount := 70}, {country := \"BE\", category := \"Industry\", year := 2026, amount := 250}, {country := \"FR\", category := \"Retail\", year := 2025, amount := 80}} | pivot(T(.country, .category), .year, summarize(|> .amount | sum))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.three.dimensions",
+      "source": "{{a := 1, b := 2, d := 3, c := \"x\"}, {a := 1, b := 2, d := 4, c := \"y\"}, {a := 1, b := 2, d := 3, c := \"x\"}} | pivot(T(.a, .b, .d), .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.array.key",
+      "source": "{{r := {1, 2}, c := \"a\"}, {r := {1, 2}, c := \"a\"}, {r := {2, 1}, c := \"b\"}} | pivot(.r, .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.record.key",
+      "source": "{{r := {id := 1}, c := \"a\"}, {r := {id := 1}, c := \"a\"}} | pivot(.r, .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.flattened.keys",
+      "source": "{{a := 1, b := 2, c := \"x\"}} | pivot(T(.a, .b), .c, !{(T(1, 2, \"x\") => 42)})"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.records.tuple.array.key",
+      "source": "{{a := {1, 2}, b := #null, c := \"x\"}, {a := {1, 2}, b := #null, c := \"x\"}} | pivot(T(.a, .b), .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.empty.array",
+      "source": "{} | pivot(.r, .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/pivot.yaml:pivot.valid.empty.tuple",
+      "source": "{} | pivot(T(.a, .b), .c, summarize(cardinality))"
+    },
+    {
+      "id": "conformance/functions/array/reduce.yaml:reduce.explicit-binding.direction",
+      "source": "reduce(subtract~)"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.records.sales",
+      "source": "{{country := \"BE\", \"2025\" := 100, \"2026\" := 120}, {country := \"FR\", \"2025\" := 80}} | unpivot({\"2025\", \"2026\"}, \"year\", \"amount\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.records.presence",
+      "source": "{{id := 1, x := #null, y := {1, 2}}, {id := 2, y := {nested := 3}}, {id := 3}} | unpivot({\"x\", \"y\"}, \"name\", \"value\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.records.order",
+      "source": "{{b := 2, x := 10, a := 1, y := 20}} | unpivot({\"y\", \"x\"}, \"name\", \"value\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.records.reuse",
+      "source": "{{x := 1, y := 2}} | unpivot({\"x\", \"y\"}, \"x\", \"y\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.records.named",
+      "source": "{{x := 1}} | unpivot(value-field := \"v\", name-field := \"n\", fields := {\"x\"})"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.records.roundtrip",
+      "source": "{{country := \"BE\", year := \"2025\", amount := 100}, {country := \"BE\", year := \"2026\", amount := 120}} | pivot(.country, .year, summarize(|> .amount | first)) | unpivot({\"2025\", \"2026\"}, \"year\", \"amount\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.empty.input",
+      "source": "{} | unpivot({\"x\"}, \"n\", \"v\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.empty.selection",
+      "source": "{{x := 1}} | unpivot({}, \"n\", \"v\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.empty.absent",
+      "source": "{{x := 1}} | unpivot({\"missing\"}, \"n\", \"v\")"
+    },
+    {
+      "id": "conformance/functions/array/unpivot.yaml:unpivot.valid.empty.selection.retained",
+      "source": "{{n := 1, v := 2}} | unpivot({}, \"n\", \"v\")"
+    },
+    {
+      "id": "conformance/functions/dictionary/dictionary.yaml:dictionary.valid.constructor.empty",
+      "source": "dictionary()"
+    },
+    {
+      "id": "conformance/functions/dictionary/dictionary.yaml:dictionary.valid.constructor.entries",
+      "source": "dictionary((\"BE\" => \"Belgium\"), (\"FR\" => \"France\"))"
+    },
+    {
+      "id": "conformance/functions/dictionary/dictionary.yaml:dictionary.valid.constructor.spread",
+      "source": "dictionary(...{(\"BE\" => \"Belgium\"), (\"FR\" => \"France\")})"
+    },
+    {
+      "id": "conformance/functions/dictionary/dictionary.yaml:dictionary.valid.literal.empty",
+      "source": "!{}"
+    },
+    {
+      "id": "conformance/functions/dictionary/dictionary.yaml:dictionary.valid.literal.entries",
+      "source": "!{(\"BE\" => \"Belgium\"), (\"FR\" => \"France\")}"
+    },
+    {
+      "id": "conformance/functions/dictionary/dictionary.yaml:dictionary.valid.literal.all-dimension",
+      "source": "!{(#all => \"total\"), (\"#all\" => \"text\")}"
+    },
+    {
+      "id": "conformance/functions/dictionary/nest.yaml:nest.valid.dictionary.two-dimensions",
+      "source": "!{(T(\"BE\", 2025) => 100), (T(\"BE\", 2026) => 120), (T(\"FR\", 2025) => 80)} | nest"
+    },
+    {
+      "id": "conformance/functions/dictionary/nest.yaml:nest.valid.dictionary.three-dimensions",
+      "source": "!{(T(\"BE\", 2025, \"A\") => 1), (T(\"FR\", 2025, \"A\") => 2), (T(\"BE\", 2025, \"B\") => 3)} | nest"
+    },
+    {
+      "id": "conformance/functions/dictionary/nest.yaml:nest.valid.dictionary.empty",
+      "source": "!{} | nest"
+    },
+    {
+      "id": "conformance/functions/dictionary/nest.yaml:nest.valid.dictionary.null-key-and-value",
+      "source": "!{(T(#null, 1) => #null), (T(#null, 2) => 5)} | nest"
+    },
+    {
+      "id": "conformance/functions/flow/apply.yaml:apply.valid.tuple.arithmetic",
+      "source": "$0 | add($1)"
+    },
+    {
+      "id": "conformance/functions/flow/apply.yaml:apply.valid.tuple.closed-expression",
+      "source": "5 | power($0) | add(2) | nth-root($1)"
+    },
+    {
+      "id": "conformance/functions/flow/apply.yaml:apply.valid.record.fields",
+      "source": ".firstName | append-space | suffix(.lastName)"
+    },
+    {
+      "id": "conformance/functions/flow/apply.yaml:apply.valid.array.self-zip-double-lag",
+      "source": "zip(lag | lag)"
+    },
+    {
+      "id": "conformance/functions/flow/catch.yaml:catch.recovery.null",
+      "source": "\"Anonymous\""
+    },
+    {
+      "id": "conformance/functions/flow/catch.yaml:catch.recovery.null-result",
+      "source": "#null"
+    },
+    {
+      "id": "conformance/functions/flow/catch.yaml:catch.recovery.pass-through",
+      "source": "\"Anonymous\""
+    },
+    {
+      "id": "conformance/functions/flow/catch.yaml:catch.recovery.empty",
+      "source": "\"Anonymous\""
+    },
+    {
+      "id": "conformance/functions/flow/catch.yaml:catch.recovery.blank",
+      "source": "\"Anonymous\""
+    },
+    {
+      "id": "conformance/functions/flow/guard.yaml:guard.text.compatible",
+      "source": "trim"
+    },
+    {
+      "id": "conformance/functions/flow/guard.yaml:guard.text.compatible-numeric-content",
+      "source": "trim"
+    },
+    {
+      "id": "conformance/functions/flow/guard.yaml:guard.text.coercible-numeric-entry",
+      "source": "add(1)"
+    },
+    {
+      "id": "conformance/functions/flow/guard.yaml:guard.numeric.incompatible-text-entry",
+      "source": "trim"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.composite",
+      "source": "#{(T(\"BE\", 2025) => {1, 2}), (T(\"FR\", 2025) => {3}), (T(\"BE\", 2026) => {4})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.scalar",
+      "source": "#{(\"B\" => {2, 2}), (\"A\" => {1})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.null",
+      "source": "#{(T(#null, 1) => {#null}), (T(\"#all\", 1) => {2})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.null-scalar",
+      "source": "#{(#null => {1}), (\"#all\" => {2})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.empty-grouping",
+      "source": "#{} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.empty-groups",
+      "source": "#{(T(\"B\", 1) => {}), (T(\"A\", 1) => {2})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.empty-tuple",
+      "source": "#{(tuple() => {1})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.single-component",
+      "source": "#{(tuple(1) => {2})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.three-dimensions",
+      "source": "#{(T(1, 2, 3) => {4})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.nested",
+      "source": "#{(T(T(1, 2), 3) => {4})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.structural",
+      "source": "#{(T({1}, 2) => {3}), (T({1}, 4) => {5})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.array-scalar",
+      "source": "#{({1, 2} => {3})} | cube"
+    },
+    {
+      "id": "conformance/functions/grouping/cube.yaml:cube.valid.groups.summarize",
+      "source": "{1, 2, 3} | group-by(1, add(0)) | cube | summarize(sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.stable",
+      "source": "#{(\"B\" => {2, 1, 2}), (\"A\" => {1, 2})} | drill-down(@_)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.composite",
+      "source": "#{(T(\"BE\", 2025) => {1, 2})} | drill-down(@_, #null)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.nested-dimension",
+      "source": "#{(#null => {1, 2})} | drill-down(T(1, 2))"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.open",
+      "source": "#{(\"x\" => {\"A\", \"a\", \"B\"})} | drill-down(lower)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.empty",
+      "source": "#{(\"x\" => {})} | drill-down(@_)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.empty-grouping",
+      "source": "#{} | drill-down(@_)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.tuple-values",
+      "source": "#{(\"x\" => {T(\"B\", 2), T(\"A\", 1), T(\"B\", 3)})} | drill-down($0)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.record-context",
+      "source": "#{(\"x\" => {{n := 2}, {n := 1}})} | drill-down(.n | add(.n))"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.annual-revenue",
+      "source": "{ {country := \"BE\", year := 2025, amount := 120}, {country := \"FR\", year := 2025, amount := 90}, {country := \"BE\", year := 2026, amount := 80}, {country := \"BE\", year := 2025, amount := 30} } | group-by(.country) | drill-down(.year) | summarize(map(.amount) | sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-down.yaml:drill-down.valid.groups.year-and-channel",
+      "source": "#{ (\"BE\" => { {year := 2025, channel := \"web\", amount := 120}, {year := 2025, channel := \"store\", amount := 30}, {year := 2026, channel := \"web\", amount := 80} }), (\"FR\" => { {year := 2025, channel := \"web\", amount := 90} }) } | drill-down(.year, .channel) | summarize(map(.amount) | sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.composite",
+      "source": "#{(T(\"BE\", 2025) => {1, 2}), (T(\"FR\", 2025) => {3}), (T(\"BE\", 2026) => {4})} | drill-up($0)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.scalar",
+      "source": "#{(\"B\" => {1}), (\"a\" => {2}), (\"b\" => {3})} | drill-up(lower)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.null",
+      "source": "#{(\"B\" => {1, #null}), (\"A\" => {2})} | drill-up(#null)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.tuple",
+      "source": "#{(\"B\" => {1}), (\"A\" => {2})} | drill-up(T(1, #null))"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.empty",
+      "source": "#{(\"B\" => {}), (\"A\" => {1})} | drill-up(lower)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.empty-grouping",
+      "source": "#{} | drill-up(lower)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.array-key",
+      "source": "#{(\"B\" => {1}), (\"A\" => {2})} | drill-up({1, #null})"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.record-key-context",
+      "source": "#{({n := 2} => {\"a\"}), ({n := 1} => {\"b\"})} | drill-up(.n | add(.n))"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.named",
+      "source": "#{(\"B\" => {1}), (\"A\" => {2})} | drill-up(expression := lower)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.merge-country-orders",
+      "source": "#{ (T(\"BE\", 2025) => {\"BE-001\", \"BE-002\"}), (T(\"FR\", 2025) => {\"FR-001\"}), (T(\"BE\", 2026) => {\"BE-003\"}) } | drill-up($0)"
+    },
+    {
+      "id": "conformance/functions/grouping/drill-up.yaml:drill-up.valid.groups.country-revenue",
+      "source": "#{ (T(\"BE\", 2025) => {120, 30}), (T(\"FR\", 2025) => {90}), (T(\"BE\", 2026) => {80}) } | drill-up($0) | summarize(sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/drop-empty-groups.yaml:drop-empty-groups.valid.groups.mixed",
+      "source": "#{(\"BE\" => {}), (\"FR\" => {15}), (\"DE\" => {20, 30})} | drop-empty-groups"
+    },
+    {
+      "id": "conformance/functions/grouping/drop-empty-groups.yaml:drop-empty-groups.valid.groups.null-item",
+      "source": "#{(\"BE\" => {#null})} | drop-empty-groups"
+    },
+    {
+      "id": "conformance/functions/grouping/drop-empty-groups.yaml:drop-empty-groups.valid.groups.all-empty",
+      "source": "#{(\"BE\" => {}), (\"FR\" => {})} | drop-empty-groups"
+    },
+    {
+      "id": "conformance/functions/grouping/drop-empty-groups.yaml:drop-empty-groups.valid.empty.grouping",
+      "source": "#{} | drop-empty-groups"
+    },
+    {
+      "id": "conformance/functions/grouping/filter-groups.yaml:filter-groups.valid.groups.key",
+      "source": "#{(\"BE\" => {1, 2}), (\"FR\" => {3})} | filter-groups($key | is-equivalent-to(\"FR\"))"
+    },
+    {
+      "id": "conformance/functions/grouping/filter-groups.yaml:filter-groups.valid.groups.values",
+      "source": "#{(\"BE\" => {1, 2}), (\"FR\" => {3})} | filter-groups($value | cardinality | greater-than-or-equal(2))"
+    },
+    {
+      "id": "conformance/functions/grouping/filter-groups.yaml:filter-groups.valid.groups.no-match",
+      "source": "#{(\"BE\" => {1}), (\"FR\" => {2})} | filter-groups($value | cardinality | greater-than(5))"
+    },
+    {
+      "id": "conformance/functions/grouping/filter-groups.yaml:filter-groups.valid.groups.alias",
+      "source": "#{(\"BE\" => {1}), (\"FR\" => {2})} | having($key | is-equivalent-to(\"FR\"))"
+    },
+    {
+      "id": "conformance/functions/grouping/filter-groups.yaml:filter-groups.valid.empty.grouping",
+      "source": "#{} | filter-groups($value | cardinality | greater-than(0))"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.levels",
+      "source": "#{(T(\"BE\", 2025) => {1, 2}), (T(\"FR\", 2025) => {3}), (T(\"BE\", 2026) => {4})} | grouping-sets(tuple(1), tuple(0), tuple())"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.duplicates",
+      "source": "#{(T(1, 2) => {3})} | grouping-sets(T(1, 0), T(0, 1), T(0, 0), tuple(0), tuple(), tuple())"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.scalar",
+      "source": "#{(\"B\" => {2, #null, 2}), (\"A\" => {})} | grouping-sets(tuple(), tuple(0))"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.no-sets",
+      "source": "#{(1 => {2})} | grouping-sets()"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.empty",
+      "source": "#{} | grouping-sets(tuple())"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.null",
+      "source": "#{(T(#null, 1) => {1}), (T(\"#all\", 1) => {2})} | grouping-sets(tuple(0), tuple())"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.nested",
+      "source": "#{(T(T(1, 2), 3) => {4})} | grouping-sets(tuple(0))"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.zero-dimensions",
+      "source": "#{(tuple() => {1})} | grouping-sets(tuple(), tuple())"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.spread",
+      "source": "#{(T(1, 2) => {3})} | grouping-sets(...{T(0, 1), T(1, 0)}, tuple(), tuple(0))"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping-sets.yaml:grouping-sets.valid.groups.summary",
+      "source": "#{(T(1, 2) => {3, 4})} | grouping-sets(tuple(0), tuple()) | summarize(sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.constructor.empty",
+      "source": "grouping()"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.constructor.explicit",
+      "source": "grouping((\"BE\" => {\"alice\", \"bob\"}), (\"FR\" => {\"charlie\"}))"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.constructor.spread",
+      "source": "grouping(...{(\"BE\" => {\"alice\"}), (\"FR\" => {\"charlie\"})})"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.constructor.mixed-spread",
+      "source": "grouping((\"BE\" => {\"alice\"}), ...{(\"FR\" => {\"charlie\"})}, (\"DE\" => {\"dora\"}))"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.literal.empty",
+      "source": "#{}"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.literal.entries",
+      "source": "#{(\"BE\" => {\"alice\", \"bob\"}), (\"FR\" => {\"charlie\"})}"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.literal.all-dimension",
+      "source": "#{(T(\"BE\", #all) => {230}), (T(#all, #all) => {320})}"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.accessors.key",
+      "source": "#{(\"BE\" => {\"alice\", \"bob\"})} | first | $key"
+    },
+    {
+      "id": "conformance/functions/grouping/grouping.yaml:grouping.valid.accessors.value",
+      "source": "#{(\"BE\" => {\"alice\", \"bob\"})} | first | $value"
+    },
+    {
+      "id": "conformance/functions/grouping/map-groups.yaml:map-groups.valid.groups.filtered",
+      "source": "#{(\"BE\" => {10, 20, 30}), (\"FR\" => {5, 15})} | map-groups(filter(greater-than(10)))"
+    },
+    {
+      "id": "conformance/functions/grouping/map-groups.yaml:map-groups.valid.groups.empty-preserved",
+      "source": "#{(\"BE\" => {10}), (\"FR\" => {20})} | map-groups(filter(greater-than(15)))"
+    },
+    {
+      "id": "conformance/functions/grouping/map-groups.yaml:map-groups.valid.groups.shorthand",
+      "source": "#{(\"BE\" => {10, 20, 30}), (\"FR\" => {5, 15})} |#> filter(greater-than(10))"
+    },
+    {
+      "id": "conformance/functions/grouping/map-groups.yaml:map-groups.valid.empty.grouping",
+      "source": "#{} | map-groups(reverse)"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.composite",
+      "source": "#{(T(\"BE\", 2025) => {1, 2}), (T(\"FR\", 2025) => {3}), (T(\"BE\", 2026) => {4})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.scalar",
+      "source": "#{(\"B\" => {2, 2}), (\"A\" => {1})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.null",
+      "source": "#{(T(#null, 1) => {#null}), (T(\"#all\", 1) => {2})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.null-scalar",
+      "source": "#{(#null => {1}), (\"#all\" => {2})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.empty-grouping",
+      "source": "#{} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.empty-groups",
+      "source": "#{(T(\"B\", 1) => {}), (T(\"A\", 1) => {2})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.empty-tuple",
+      "source": "#{(tuple() => {1})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.single-component",
+      "source": "#{(tuple(1) => {2})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.three-dimensions",
+      "source": "#{(T(1, 2, 3) => {4})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.nested",
+      "source": "#{(T(T(1, 2), 3) => {4})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.structural",
+      "source": "#{(T({1}, 2) => {3}), (T({1}, 4) => {5})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.array-scalar",
+      "source": "#{({1, 2} => {3})} | roll-up"
+    },
+    {
+      "id": "conformance/functions/grouping/roll-up.yaml:roll-up.valid.groups.summarize",
+      "source": "{1, 2, 3} | group-by(1, add(0)) | roll-up | summarize(sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.results.share-of-total",
+      "source": "#{(\"BE\" => {100, 50}), (\"FR\" => {50}), (\"DE\" => {100})} | summarize-against(sum, sum, divide~)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.results.relative-to-maximum",
+      "source": "#{(\"BE\" => {100, 50}), (\"FR\" => {50}), (\"DE\" => {100})} | summarize-against(sum, max, divide~)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.results.heterogeneous",
+      "source": "#{(\"BE\" => {1, 2}), (\"FR\" => {3})} | summarize-against(count, sum, add~)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.results.named-arguments",
+      "source": "#{(\"FR\" => {2}), (\"BE\" => {3, 4})} | summarize-against(combine := subtract~, global := sum, local := count)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.empty.grouping",
+      "source": "#{} | summarize-against(sum, max, divide~)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.empty.group",
+      "source": "#{(\"BE\" => {}), (\"FR\" => {2})} | summarize-against(count, count, subtract~)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.empty.null-local",
+      "source": "#{(\"BE\" => {}), (\"FR\" => {2})} | summarize-against(first, count, first)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize-against.yaml:summarize-against.valid.empty.null-global",
+      "source": "#{(\"BE\" => {})} | summarize-against(count, max, last)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize.yaml:summarize.valid.groups.sum",
+      "source": "#{(\"BE\" => {10, 20, 30}), (\"FR\" => {5, 15})} | summarize(sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize.yaml:summarize.valid.groups.cardinality",
+      "source": "#{(\"BE\" => {\"Alice\", \"Charlie\"}), (\"FR\" => {\"Bob\"})} | summarize(cardinality)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize.yaml:summarize.valid.groups.null-result",
+      "source": "#{(\"BE\" => {})} | summarize(first)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize.yaml:summarize.valid.groups.leading-map-shorthand",
+      "source": "{{code:=\"BE\", name:=\"Alice\", score:=30}, {code:=\"FR\", name:=\"Bob\", score:=10}, {code:=\"BE\", name:=\"Charlie\", score:=5}} | group-by(.code) | summarize(|> .score | sum)"
+    },
+    {
+      "id": "conformance/functions/grouping/summarize.yaml:summarize.valid.empty.grouping",
+      "source": "#{} | summarize(cardinality)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.count",
+      "source": "#{(\"B\" => {1}), (\"A\" => {2, 3}), (\"C\" => {4, 5})} | top-groups(2, $value | cardinality)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.key",
+      "source": "#{(\"B\" => {1}), (\"A\" => {}), (\"C\" => {#null})} | top-groups(10, $key)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.zero",
+      "source": "#{(\"A\" => {1})} | top-groups(0, $value)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.empty",
+      "source": "#{} | top-groups(2, $key)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.null",
+      "source": "#{(#null => {1}), (2 => {2}), (1 => {3})} | top-groups(3, $key)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.all-null",
+      "source": "#{(\"B\" => {1}), (\"A\" => {})} | top-groups(1, #null)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.named",
+      "source": "#{(\"A\" => {1}), (\"B\" => {2})} | top-groups(expression := $key, count := 1)"
+    },
+    {
+      "id": "conformance/functions/grouping/top-groups.yaml:top-groups.valid.groups.summary",
+      "source": "#{(\"A\" => {1, 2}), (\"B\" => {4})} | top-groups(1, $value | sum) | summarize(sum)"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.constructor.text-key",
+      "source": "pair(\"BE\", 42)"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.constructor.numeric-key",
+      "source": "pair(42, \"answer\")"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.constructor.null-components",
+      "source": "pair(#null, #null)"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.constructor.input-expressions",
+      "source": "pair(.country, .amount)"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.literal.text-key",
+      "source": "(\"BE\" => 42)"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.literal.expression-components",
+      "source": "(.country => .amount)"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.accessors.key",
+      "source": "(\"BE\" => 42) | $key"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.accessors.value",
+      "source": "(\"BE\" => 42) | $value"
+    },
+    {
+      "id": "conformance/functions/pair/pair.yaml:pair.valid.array.values",
+      "source": "{(\"BE\" => 42), (\"FR\" => 51), (\"DE\" => 67)}"
+    },
+    {
+      "id": "conformance/functions/record/drop-null-fields.yaml:drop-null-fields.valid.record.shallow",
+      "source": "{name := \"Nikola\", age := #null, active := #false, score := 0, note := \"\", empty := {}, details := {birthDate := #null}} | drop-null-fields"
+    },
+    {
+      "id": "conformance/functions/record/exclude-fields.yaml:exclude-fields.valid.record.subset-in-input-order",
+      "source": "{name := \"Mons\", temp := 18, pressure := 1012} | exclude-fields({\"pressure\"})"
+    },
+    {
+      "id": "conformance/functions/record/exclude-fields.yaml:exclude-fields.valid.record.empty-names",
+      "source": "{name := \"Mons\", temp := 18} | exclude-fields({})"
+    },
+    {
+      "id": "conformance/functions/record/exclude-fields.yaml:exclude-fields.valid.record.all-fields",
+      "source": "{name := \"Mons\", temp := 18} | exclude-fields({\"name\", \"temp\"})"
+    },
+    {
+      "id": "conformance/functions/record/exclude-fields.yaml:exclude-fields.valid.record.unknown-and-duplicate-names",
+      "source": "{name := \"Mons\", temp := 18} | exclude-fields({\"missing\", \"temp\", \"temp\"})"
+    },
+    {
+      "id": "conformance/functions/record/exclude-fields.yaml:exclude-fields.valid.record.empty-record",
+      "source": "record() | exclude-fields({\"name\"})"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.unique",
+      "source": "{id := 1, customer := {name := \"Alice\", country := \"BE\"}, tail := 2} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.conflict",
+      "source": "{name := \"Order\", customer := {name := \"Alice\", country := \"BE\"}} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.explicit",
+      "source": "{customer := {name := \"Alice\", country := \"BE\"}} | expand(.customer, \"buyer\")"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.multiple",
+      "source": "{name := 1, country := 2, customer := {name := 3, country := 4}} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.shallow",
+      "source": "{customer := {address := {country := \"BE\"}}} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.chained",
+      "source": "{customer := {address := {country := \"BE\"}}} | expand(.customer) | expand(.address)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.null",
+      "source": "{id := 1, customer := #null, tail := 2} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.missing",
+      "source": "{id := 1} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.empty",
+      "source": "{id := 1} | put(customer := record()) | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.named",
+      "source": "{customer := {name := 1}} | expand(label := \"buyer\", selector := .customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.computed",
+      "source": "{customer := {name := 1, age := 2}} | expand(.customer | select-fields({\"name\"}), \"buyer\")"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.append",
+      "source": "{id := 1} | expand({name := 2}, \"buyer\")"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.secondary",
+      "source": "{name := 1, \"customer.name\" := 2, customer := {name := 3, \"customer.customer.name\" := 4}} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.explicit-collision",
+      "source": "{\"buyer.name\" := 1, customer := {name := 2}} | expand(.customer, \"buyer\")"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.case",
+      "source": "{Name := 1, customer := {name := 2}} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.valid.record.incoming",
+      "source": "{customer := {name := 1}} | put(customer := {name := 2}) | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.invalid.selection.number",
+      "source": "{customer := 42} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.invalid.selection.text",
+      "source": "{customer := \"Alice\"} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.invalid.selection.array",
+      "source": "{customer := {1, 2}} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/expand.yaml:expand.invalid.selection.tuple",
+      "source": "{customer := T(1, 2)} | expand(.customer)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.single",
+      "source": "{id := 1, tags := {\"A\"}} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.many",
+      "source": "{id := 1, tags := {\"A\", \"B\", \"C\"}, tail := 2} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.empty",
+      "source": "{id := 1, tags := {}} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.parents",
+      "source": "{{id := 1, tags := {\"A\", \"B\"}}, {id := 2, tags := {}}, {id := 3, tags := {\"C\"}}} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.duplicates",
+      "source": "{tags := {\"A\", \"A\"}} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.nested",
+      "source": "{tags := {{\"A\", \"B\"}, {\"C\"}}} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.twice",
+      "source": "{tags := {{\"A\", \"B\"}, {\"C\"}}} | explode-outer(.tags) | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.null",
+      "source": "{tags := #null} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.missing",
+      "source": "{id := 1} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.null-child",
+      "source": "{tags := {#null, \"A\"}} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.empty-source",
+      "source": "{} | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.rows.named",
+      "source": "{tags := {\"A\"}} | explode-outer(selector := .tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode-outer.yaml:explode-outer.valid.null.input",
+      "source": "#null | explode-outer(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.single",
+      "source": "{id := 1, tags := {\"A\"}} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.many",
+      "source": "{id := 1, tags := {\"A\", \"B\", \"C\"}, tail := 2} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.empty",
+      "source": "{id := 1, tags := {}} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.parents",
+      "source": "{{id := 1, tags := {\"A\", \"B\"}}, {id := 2, tags := {}}, {id := 3, tags := {\"C\"}}} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.duplicates",
+      "source": "{tags := {\"A\", \"A\"}} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.nested",
+      "source": "{tags := {{\"A\", \"B\"}, {\"C\"}}} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.twice",
+      "source": "{tags := {{\"A\", \"B\"}, {\"C\"}}} | explode(.tags) | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.null",
+      "source": "{tags := #null} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.missing",
+      "source": "{id := 1} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.null-child",
+      "source": "{tags := {#null, \"A\"}} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.empty-source",
+      "source": "{} | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.rows.named",
+      "source": "{tags := {\"A\"}} | explode(selector := .tags)"
+    },
+    {
+      "id": "conformance/functions/record/explode.yaml:explode.valid.null.input",
+      "source": "#null | explode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/field-names.yaml:field-names.valid.array.ordered-fields",
+      "source": "{name := \"Mons\", temp := 18, pressure := 1012} | field-names"
+    },
+    {
+      "id": "conformance/functions/record/field-names.yaml:field-names.valid.array.empty-record",
+      "source": "record() | field-names"
+    },
+    {
+      "id": "conformance/functions/record/field.yaml:field.valid.numeric.present-value",
+      "source": "{name := \"Ada\", score := 10} | .score"
+    },
+    {
+      "id": "conformance/functions/record/field.yaml:field.valid.null.explicit-null",
+      "source": "{name := \"Ada\", score := #null} | .score"
+    },
+    {
+      "id": "conformance/functions/record/field.yaml:field.valid.null.missing-field",
+      "source": "{name := \"Ada\"} | .score"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.ordered-fields",
+      "source": "{(\"foo\" => 1), (\"bar\" => 2)} | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.numeric-keys",
+      "source": "{(2025 => 100), (2026 => 120)} | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.empty-array",
+      "source": "{} | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.private-null-nested-round-trip",
+      "source": "{_id := 42, missing := #null, nested := {items := {1, 2}}} | pairs | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.quoted-keys",
+      "source": "{(\"first name\" => \"Alice\"), (\"a.b\" => 42), (\"Name\" => 1), (\"name\" => 2)} | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.private-visibility",
+      "source": "{(\"_id\" => 42), (\"name\" => \"Cedric\")} | from-pairs | public"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.empty-and-whitespace-keys",
+      "source": "{(\"\" => 1), (\" \" => #null)} | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/from-pairs.yaml:from-pairs.valid.record.unusual-field-round-trip",
+      "source": "{\"\" := 1, \" \" := 2, \"a.b\" := 3} | pairs | from-pairs"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.empty",
+      "source": "{} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.single",
+      "source": "{{id := 1, tags := \"A\"}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.null",
+      "source": "{{id := 1, tags := #null}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.mixed",
+      "source": "{{id := 1, tags := \"A\"}, {id := 1, tags := #null}, {id := 1, tags := \"B\"}, {id := 2, tags := #null}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.all-null",
+      "source": "{{id := 1, tags := #null}, {id := 1, tags := #null}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.duplicates-order",
+      "source": "{{id := 2, tags := \"B\", tail := 9}, {id := 1, tags := \"A\", tail := 9}, {id := 2, tags := \"B\", tail := 9}, {id := 1, tags := \"C\", tail := 9}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.complete-parent",
+      "source": "{{id := 1, kind := \"x\", tags := \"A\"}, {id := 1, kind := \"y\", tags := \"B\"}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.nested-parent",
+      "source": "{{parent := {id := 1, nested := {1, 2}}, tags := \"A\"}, {parent := {id := 1, nested := {1, 2}}, tags := \"B\"}, {parent := {id := 1, nested := {2, 1}}, tags := \"C\"}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.nested-child",
+      "source": "{{id := 1, tags := {\"A\", \"B\"}}, {id := 1, tags := {\"C\"}}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.missing",
+      "source": "{{id := 1}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.no-parent-fields",
+      "source": "{{tags := \"A\"}, {tags := \"B\"}} | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.named",
+      "source": "{{tags := \"A\"}} | implode-inner(selector := .tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.outer-empty",
+      "source": "{id := 1, tags := {}} | explode-outer(.tags) | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.outer-null-child",
+      "source": "{id := 1, tags := {#null}} | explode-outer(.tags) | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.rows.outer-null",
+      "source": "{id := 1, tags := #null} | explode-outer(.tags) | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode-inner.yaml:implode-inner.valid.null.input",
+      "source": "#null | implode-inner(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.empty",
+      "source": "{} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.single",
+      "source": "{{id := 1, tags := \"A\"}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.null",
+      "source": "{{id := 1, tags := #null}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.mixed",
+      "source": "{{id := 1, tags := \"A\"}, {id := 1, tags := #null}, {id := 1, tags := \"B\"}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.duplicates-order",
+      "source": "{{id := 2, tags := \"B\", tail := 9}, {id := 1, tags := \"A\", tail := 9}, {id := 2, tags := \"B\", tail := 9}, {id := 1, tags := \"C\", tail := 9}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.complete-parent",
+      "source": "{{id := 1, kind := \"x\", tags := \"A\"}, {id := 1, kind := \"y\", tags := \"B\"}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.nested-parent",
+      "source": "{{parent := {id := 1, nested := {1, 2}}, tags := \"A\"}, {parent := {id := 1, nested := {1, 2}}, tags := \"B\"}, {parent := {id := 1, nested := {2, 1}}, tags := \"C\"}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.nested-child",
+      "source": "{{id := 1, tags := {\"A\", \"B\"}}, {id := 1, tags := {\"C\"}}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.missing",
+      "source": "{{id := 1}} | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.named",
+      "source": "{{tags := \"A\"}} | implode(selector := .tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.rows.round-trip",
+      "source": "{id := 1, tags := {\"A\", \"B\"}} | explode(.tags) | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/implode.yaml:implode.valid.null.input",
+      "source": "#null | implode(.tags)"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.explicit",
+      "source": "{customer := {address := {city := \"Brussels\"}}} | nested-field(\"customer\", \"address\", \"city\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.spread",
+      "source": "{customer := {address := {city := \"Brussels\"}}} | nested-field(...{\"customer\", \"address\", \"city\"})"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.mixed",
+      "source": "{customer := {address := {city := \"Brussels\"}}} | nested-field(...{\"customer\"}, ...{}, \"address\", ...{\"city\"})"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.dynamic",
+      "source": "{first := \"customer\", last := \"city\", customer := {city := \"Brussels\", last := \"wrong\"}} | nested-field(.first, .last)"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.dotted",
+      "source": "{\"customer.city\" := \"Brussels\"} | nested-field(\"customer.city\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.empty-name",
+      "source": "{\"\":= \"Brussels\"} | nested-field(\"\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.missing",
+      "source": "{customer := {city := \"Brussels\"}} | nested-field(\"customer\", \"missing\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.missing-parent",
+      "source": "{name := \"Ada\"} | nested-field(\"customer\", \"city\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.null-leaf",
+      "source": "{customer := {city := #null}} | nested-field(\"customer\", \"city\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.null-parent",
+      "source": "{customer := #null} | nested-field(\"customer\", \"city\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.scalar-parent",
+      "source": "{customer := 42} | nested-field(\"customer\", \"city\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.null-input",
+      "source": "#null | nested-field(\"customer\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.value.scalar-input",
+      "source": "42 | nested-field(\"customer\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.structured.record",
+      "source": "{customer := {city := \"Brussels\"}} | nested-field(\"customer\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.array.nested",
+      "source": "{customer := {scores := {1, 2}}} | nested-field(\"customer\", \"scores\")"
+    },
+    {
+      "id": "conformance/functions/record/nested-field.yaml:nested-field.valid.numeric.single",
+      "source": "{score := 42} | nested-field(\"score\")"
+    },
+    {
+      "id": "conformance/functions/record/pairs.yaml:pairs.valid.array.ordered-fields",
+      "source": "{foo := 1, bar := 2} | pairs"
+    },
+    {
+      "id": "conformance/functions/record/pairs.yaml:pairs.valid.array.private-null-nested",
+      "source": "{_id := 42, missing := #null, nested := {items := {1, 2}}} | pairs"
+    },
+    {
+      "id": "conformance/functions/record/pairs.yaml:pairs.valid.array.empty-record",
+      "source": "record() | pairs"
+    },
+    {
+      "id": "conformance/functions/record/pairs.yaml:pairs.valid.array.pair-round-trip",
+      "source": "{(2025 => 100), (\"2026\" => #null)} | from-pairs | pairs"
+    },
+    {
+      "id": "conformance/functions/record/pairs.yaml:pairs.valid.array.semantic-accessors",
+      "source": "{foo := 1, bar := 2} | pairs | map(tuple($key, $value))"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.mixed",
+      "source": "{foo := 10, _tmp := 20, bar := 30} | public"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.public-only",
+      "source": "{foo := 10, bar := 30} | public()"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.private-only",
+      "source": "{_foo := 10, __bar := 30} | public"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.empty",
+      "source": "record() | public"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.shallow-null",
+      "source": "{foo := #null, nested := {_secret := 1}, foo_bar := 2} | public"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.private-parent-public-children",
+      "source": "{before := 10, _private := {child := 20, nested := {grandchild := 30}}, after := 40} | public"
+    },
+    {
+      "id": "conformance/functions/record/public.yaml:public.valid.record.only-private-parent-public-children",
+      "source": "{_private := {child := 20, nested := {grandchild := 30}}} | public()"
+    },
+    {
+      "id": "conformance/functions/record/put-absent-path.yaml:put-absent-path.valid.record.existing",
+      "source": "{customer := {age := 41}} | put-absent-path(T(\"customer\", \"age\"), 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-absent-path.yaml:put-absent-path.valid.record.missing",
+      "source": "{name := \"Alice\"} | put-absent-path(T(\"customer\", \"age\"), 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-absent-path.yaml:put-absent-path.valid.record.present-null",
+      "source": "{age := #null} | put-absent-path(\"age\", 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-absent.yaml:put-absent.valid.record.existing",
+      "source": "{name := \"Alice\", age := 41} | put-absent(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-absent.yaml:put-absent.valid.record.missing",
+      "source": "{name := \"Alice\"} | put-absent(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-absent.yaml:put-absent.valid.record.present-null",
+      "source": "{name := \"Alice\", age := #null} | put-absent(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-path.yaml:put-path.valid.record.dynamic-top-level",
+      "source": "{key := \"Score\", value := 32} | put-path(.key | lower, .value | add(10))"
+    },
+    {
+      "id": "conformance/functions/record/put-path.yaml:put-path.valid.record.dotted-literal",
+      "source": "{name := \"Alice\"} | put-path(\"customer.address.city\", \"Ghent\")"
+    },
+    {
+      "id": "conformance/functions/record/put-path.yaml:put-path.valid.record.nested",
+      "source": "{customer := {address := {city := \"Brussels\"}}} | put-path(T(\"customer\", \"address\", \"city\"), \"Ghent\")"
+    },
+    {
+      "id": "conformance/functions/record/put-path.yaml:put-path.valid.record.create-intermediate",
+      "source": "{name := \"Nikola\"} | put-path(T(\"customer\", \"address\", \"city\"), \"Ghent\")"
+    },
+    {
+      "id": "conformance/functions/record/put-present-path.yaml:put-present-path.valid.record.existing",
+      "source": "{customer := {age := 41}} | put-present-path(T(\"customer\", \"age\"), 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-present-path.yaml:put-present-path.valid.record.missing",
+      "source": "{name := \"Alice\"} | put-present-path(T(\"customer\", \"age\"), 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-present-path.yaml:put-present-path.valid.record.present-null",
+      "source": "{age := #null} | put-present-path(\"age\", 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-present.yaml:put-present.valid.record.existing",
+      "source": "{name := \"Alice\", age := 41} | put-present(age := .age | add(1))"
+    },
+    {
+      "id": "conformance/functions/record/put-present.yaml:put-present.valid.record.missing",
+      "source": "{name := \"Alice\"} | put-present(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/put-present.yaml:put-present.valid.record.present-null",
+      "source": "{name := \"Alice\", age := #null} | put-present(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/put.yaml:put.valid.record.create",
+      "source": "{name := \"Alice\"} | put(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/put.yaml:put.valid.record.replace-from-original",
+      "source": "{name := \"Alice\", age := 41} | put(age := .age | add(1), display := .name | upper)"
+    },
+    {
+      "id": "conformance/functions/record/put.yaml:put.valid.record.present-null",
+      "source": "{name := \"Alice\", age := #null} | put(age := 42)"
+    },
+    {
+      "id": "conformance/functions/record/record.yaml:record.valid.spread.explicit",
+      "source": "record(a := 10, ...{foo := 1, bar := 2}, b := 20)"
+    },
+    {
+      "id": "conformance/functions/record/record.yaml:record.valid.spread.implicit-input",
+      "source": "{foo := 1, bar := 2} | record(a := 10, ..., b := 20)"
+    },
+    {
+      "id": "conformance/functions/record/record.yaml:record.valid.spread.expression",
+      "source": "record(a := 10, ...({foo := 1, bar := 2} | record(...)), b := 20)"
+    },
+    {
+      "id": "conformance/functions/record/record.yaml:record.valid.spread.later-entry-overwrites",
+      "source": "record(value := 1, ...{value := 2})"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.pascal",
+      "source": "{\"first name\" := \"John\"} | rename-fields(pascal-case)"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.all",
+      "source": "{first-name := \"John\", last-name := \"Doe\"} | rename-fields(tokenize-kebab | pascal-case)"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.filtered",
+      "source": "{first-name := \"John\", age := 42} | rename-fields(tokenize-kebab | pascal-case, contains(\"-\"))"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.composed",
+      "source": "{\" First \" := #null, SECOND := {nested := 42}} | rename-fields(trim | lower)"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.unchanged",
+      "source": "{age := 42} | rename-fields(tokenize-kebab | pascal-case, contains(\"-\"))"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.empty",
+      "source": "record() | rename-fields(lower)"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.valid.record.named",
+      "source": "{first-name := \"John\", age := 42} | rename-fields(filter := contains(\"-\"), transform := tokenize-kebab | pascal-case)"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.invalid.collision.renamed",
+      "source": "{FOO := 1, Foo := 2} | rename-fields(lower)"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.invalid.collision.untouched",
+      "source": "{foo-bar := 1, FooBar := 2} | rename-fields(tokenize-kebab | pascal-case, contains(\"-\"))"
+    },
+    {
+      "id": "conformance/functions/record/rename-fields.yaml:rename-fields.invalid.collision.untouched-first",
+      "source": "{FooBar := 2, foo-bar := 1} | rename-fields(tokenize-kebab | pascal-case, contains(\"-\"))"
+    },
+    {
+      "id": "conformance/functions/record/select-fields.yaml:select-fields.valid.record.subset-in-input-order",
+      "source": "{name := \"Mons\", temp := 18, pressure := 1012} | select-fields({\"pressure\", \"temp\"})"
+    },
+    {
+      "id": "conformance/functions/record/select-fields.yaml:select-fields.valid.record.empty-names",
+      "source": "{name := \"Mons\", temp := 18} | select-fields({})"
+    },
+    {
+      "id": "conformance/functions/record/select-fields.yaml:select-fields.valid.record.all-fields",
+      "source": "{name := \"Mons\", temp := 18} | select-fields({\"name\", \"temp\"})"
+    },
+    {
+      "id": "conformance/functions/record/select-fields.yaml:select-fields.valid.record.unknown-and-duplicate-names",
+      "source": "{name := \"Mons\", temp := 18} | select-fields({\"missing\", \"temp\", \"temp\"})"
+    },
+    {
+      "id": "conformance/functions/record/select-fields.yaml:select-fields.valid.record.empty-record",
+      "source": "record() | select-fields({\"name\"})"
+    },
+    {
+      "id": "conformance/functions/record/select-fields.yaml:select-fields.valid.record.computed-names",
+      "source": "{name := \"Mons\", measure_temp := 18, measure_pressure := 1012} | select-fields(field-names | filter(starts-with(\"measure_\")))"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.selective",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private({\"id\", \"missing\", \"id\", \"name\", \"source\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.all",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private()"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.bare",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.empty-selection",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private(array())"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.empty-record",
+      "source": "record() | set-private()"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.named",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private(names := {\"id\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.multiple",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private({\"active\", \"id\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.case-sensitive",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private({\"ID\", \"absent\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.valid.record.computed",
+      "source": "{id := 42, active := #true, _source := \"xml\"} | set-private(field-names | filter(starts-with(\"i\")))"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.invalid.collision.selected",
+      "source": "{_id := 42, id := \"ABC\"} | set-private({\"id\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-private.yaml:set-private.invalid.collision.all",
+      "source": "{id := \"ABC\", _id := 42} | set-private()"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.selective",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public({\"id\", \"missing\", \"id\", \"name\", \"source\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.all",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public()"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.bare",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.empty-selection",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public(array())"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.empty-record",
+      "source": "record() | set-public()"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.named",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public(names := {\"id\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.multiple",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public({\"active\", \"id\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.valid.record.case-sensitive",
+      "source": "{_id := 42, _active := #true, name := \"Ada\"} | set-public({\"ID\", \"absent\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.invalid.collision.selected",
+      "source": "{_id := 42, id := \"ABC\"} | set-public({\"id\"})"
+    },
+    {
+      "id": "conformance/functions/record/set-public.yaml:set-public.invalid.collision.all",
+      "source": "{id := \"ABC\", _id := 42} | set-public()"
+    },
+    {
+      "id": "conformance/functions/record/with.yaml:with.valid.text.same-input",
+      "source": "with(last-name := .lastName, first-name := .firstName, .last-name | suffix(\", \") | suffix(.first-name))"
+    },
+    {
+      "id": "conformance/functions/record/with.yaml:with.valid.text.independent",
+      "source": "with(name := .name | upper, original := .name, .name | suffix(\" / \") | suffix(.original))"
+    },
+    {
+      "id": "conformance/functions/record/with.yaml:with.valid.text.nested",
+      "source": "with(person := record(first := .firstName, last := .lastName), with(first := .person | field(first), last := .person | field(last), .first | suffix(\" \") | suffix(.last)))"
+    },
+    {
+      "id": "conformance/functions/record/with.yaml:with.valid.numeric.pipeline",
+      "source": "with(price := .price, quantity := .quantity, .price | multiply(.quantity))"
+    },
+    {
+      "id": "conformance/functions/record/with.yaml:with.valid.numeric.reused",
+      "source": "with(price := .price, .price | add(.price))"
+    },
+    {
+      "id": "conformance/functions/sorting/ascending.yaml:ascending.valid.modifier.canonical",
+      "source": "sort-term(42, compare-numeric~) | descending | ascending"
+    },
+    {
+      "id": "conformance/functions/sorting/ascending.yaml:ascending.valid.modifier.alias",
+      "source": "sort-term(42, compare-numeric~) | desc | asc"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.empty.count-0",
+      "source": "array() | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.empty.count-1",
+      "source": "array() | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.empty.count-2",
+      "source": "array() | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.empty.count-3",
+      "source": "array() | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.empty.count-20",
+      "source": "array() | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.single.count-0",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.single.count-1",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.single.count-2",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.single.count-3",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.single.count-20",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.no-ties.count-0",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.no-ties.count-1",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.no-ties.count-2",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.no-ties.count-3",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.no-ties.count-20",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.ties.count-0",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.ties.count-1",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.ties.count-2",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.ties.count-3",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.ties.count-20",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.all-tied.count-0",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.all-tied.count-1",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.all-tied.count-2",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.all-tied.count-3",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.all-tied.count-20",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.numeric-equivalence.count-0",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.numeric-equivalence.count-1",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.numeric-equivalence.count-2",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.numeric-equivalence.count-3",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.numeric-equivalence.count-20",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-last.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-last.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-last.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-last.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-last.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-first-descending.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-first-descending.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-first-descending.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-first-descending.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.nulls-first-descending.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.lexicographic.count-0",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.lexicographic.count-1",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.lexicographic.count-2",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.lexicographic.count-3",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom-with-ties.yaml:bottom-with-ties.valid.rows.lexicographic.count-20",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.empty.count-0",
+      "source": "array() | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.empty.count-1",
+      "source": "array() | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.empty.count-2",
+      "source": "array() | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.empty.count-3",
+      "source": "array() | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.empty.count-20",
+      "source": "array() | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.single.count-0",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.single.count-1",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.single.count-2",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.single.count-3",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.single.count-20",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.no-ties.count-0",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.no-ties.count-1",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.no-ties.count-2",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.no-ties.count-3",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.no-ties.count-20",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.ties.count-0",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.ties.count-1",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.ties.count-2",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.ties.count-3",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.ties.count-20",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.all-tied.count-0",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.all-tied.count-1",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.all-tied.count-2",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.all-tied.count-3",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.all-tied.count-20",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.numeric-equivalence.count-0",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.numeric-equivalence.count-1",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.numeric-equivalence.count-2",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.numeric-equivalence.count-3",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.numeric-equivalence.count-20",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-last.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-last.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-last.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-last.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-last.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-first-descending.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-first-descending.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-first-descending.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-first-descending.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.nulls-first-descending.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.lexicographic.count-0",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.lexicographic.count-1",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.lexicographic.count-2",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.lexicographic.count-3",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/bottom.yaml:bottom.valid.rows.lexicographic.count-20",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | bottom(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-date.yaml:compare-date.valid.ordering.less",
+      "source": "compare-date(#\"2026-01-02\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-date.yaml:compare-date.valid.ordering.equal",
+      "source": "compare-date(#\"2026-01-01\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-date.yaml:compare-date.valid.ordering.greater",
+      "source": "compare-date(#\"2026-01-01\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-date.yaml:compare-date.valid.ordering.invalid",
+      "source": "compare-date(#\"2026-01-01\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-datetime.yaml:compare-datetime.valid.ordering.less",
+      "source": "compare-datetime(#\"2026-01-01T10:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-datetime.yaml:compare-datetime.valid.ordering.equal",
+      "source": "compare-datetime(#\"2026-01-01T09:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-datetime.yaml:compare-datetime.valid.ordering.greater",
+      "source": "compare-datetime(#\"2026-01-01T09:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-datetime.yaml:compare-datetime.valid.ordering.invalid",
+      "source": "compare-datetime(#\"2026-01-01T09:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-numeric.yaml:compare-numeric.valid.ordering.less",
+      "source": "compare-numeric(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-numeric.yaml:compare-numeric.valid.ordering.equal",
+      "source": "compare-numeric(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-numeric.yaml:compare-numeric.valid.ordering.greater",
+      "source": "compare-numeric(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-numeric.yaml:compare-numeric.valid.ordering.null",
+      "source": "compare-numeric(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-numeric.yaml:compare-numeric.valid.ordering.invalid",
+      "source": "compare-numeric(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-ordinal.yaml:compare-ordinal.valid.ordering.less",
+      "source": "compare-ordinal(\"a\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-ordinal.yaml:compare-ordinal.valid.ordering.equal",
+      "source": "compare-ordinal(\"same\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-ordinal.yaml:compare-ordinal.valid.ordering.greater",
+      "source": "compare-ordinal(\"a\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-ordinal.yaml:compare-ordinal.valid.ordering.null",
+      "source": "compare-ordinal(\"a\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-time.yaml:compare-time.valid.ordering.less",
+      "source": "compare-time(#\"10:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-time.yaml:compare-time.valid.ordering.equal",
+      "source": "compare-time(#\"09:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-time.yaml:compare-time.valid.ordering.greater",
+      "source": "compare-time(#\"09:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare-time.yaml:compare-time.valid.ordering.invalid",
+      "source": "compare-time(#\"09:00:00\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.default-text",
+      "source": "compare(\"2\")"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.text",
+      "source": "compare(\"2\", :text)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.integer",
+      "source": "compare(\"2\", :integer)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.decimal",
+      "source": "compare(1, :decimal)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.numeric",
+      "source": "compare(1.0, :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.date",
+      "source": "compare(#\"2026-01-02\", :date)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.time",
+      "source": "compare(#\"09:00:00\", :time)"
+    },
+    {
+      "id": "conformance/functions/sorting/compare.yaml:compare.valid.routing.datetime",
+      "source": "compare(#\"2026-01-01T10:00:00\", :datetime)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.empty",
+      "source": "array() | dense-rank-by(.v -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.numeric",
+      "source": "array(3, 1, 2) | dense-rank-by(neutral -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.text",
+      "source": "array(\"b\", \"a\") | dense-rank-by(neutral -> :text)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.ties",
+      "source": "array(1, 1, 2) | dense-rank-by(neutral -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.nulls",
+      "source": "array(1, #null) | dense-rank-by(neutral -> :numeric | nulls-first)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.coercion",
+      "source": "array(\"bad\", \"2\", \"1\") | dense-rank-by(neutral -> :numeric | desc)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.multiple",
+      "source": "array(T(\"a\", 1), T(\"b\", 1), T(\"a\", 2)) | dense-rank-by($0 -> :text, $1 -> :numeric | desc)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.date",
+      "source": "array(#\"2026-02-01\", #\"2026-01-01\") | dense-rank-by(neutral -> :date)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.time",
+      "source": "array(#\"10:00:00\", #\"09:00:00\") | dense-rank-by(neutral -> :time)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank-by.yaml:dense-rank-by.valid.criteria.datetime",
+      "source": "array(#\"2026-01-01T10:00:00\", #\"2026-01-01T09:00:00\") | dense-rank-by(neutral -> :datetime)"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.empty",
+      "source": "array() | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.single",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.no-ties",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.ties",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.all-tied",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.numeric-equivalence",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.nulls-last",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.nulls-first-descending",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/dense-rank.yaml:dense-rank.valid.rows.lexicographic",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | dense-rank"
+    },
+    {
+      "id": "conformance/functions/sorting/descending.yaml:descending.valid.modifier.canonical",
+      "source": "sort-term(42, compare-numeric~) | descending | descending"
+    },
+    {
+      "id": "conformance/functions/sorting/descending.yaml:descending.valid.modifier.alias",
+      "source": "sort-term(42, compare-numeric~) | desc"
+    },
+    {
+      "id": "conformance/functions/sorting/nulls-first.yaml:nulls-first.valid.modifier.composable",
+      "source": "sort-term(42, compare-numeric~) | descending | nulls-first | nulls-first"
+    },
+    {
+      "id": "conformance/functions/sorting/nulls-last.yaml:nulls-last.valid.modifier.composable",
+      "source": "sort-term(42, compare-numeric~) | nulls-first | nulls-last | descending"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.empty",
+      "source": "array() | rank-by(.v -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.numeric",
+      "source": "array(3, 1, 2) | rank-by(neutral -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.text",
+      "source": "array(\"b\", \"a\") | rank-by(neutral -> :text)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.ties",
+      "source": "array(1, 1, 2) | rank-by(neutral -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.nulls",
+      "source": "array(1, #null) | rank-by(neutral -> :numeric | nulls-first)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.coercion",
+      "source": "array(\"bad\", \"2\", \"1\") | rank-by(neutral -> :numeric | desc)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.multiple",
+      "source": "array(T(\"a\", 1), T(\"b\", 1), T(\"a\", 2)) | rank-by($0 -> :text, $1 -> :numeric | desc)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.date",
+      "source": "array(#\"2026-02-01\", #\"2026-01-01\") | rank-by(neutral -> :date)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.time",
+      "source": "array(#\"10:00:00\", #\"09:00:00\") | rank-by(neutral -> :time)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank-by.yaml:rank-by.valid.criteria.datetime",
+      "source": "array(#\"2026-01-01T10:00:00\", #\"2026-01-01T09:00:00\") | rank-by(neutral -> :datetime)"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.empty",
+      "source": "array() | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.single",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.no-ties",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.ties",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.all-tied",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.numeric-equivalence",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.nulls-last",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.nulls-first-descending",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/rank.yaml:rank.valid.rows.lexicographic",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | rank"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.empty",
+      "source": "array() | sort-by(.value -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.numeric-defaults",
+      "source": "array({value := 2}, {value := 1}) | sort-by(.value -> :numeric)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.descending",
+      "source": "array({value := 1}, {value := 2}) | sort-by(.value -> :integer | desc)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.nulls-first",
+      "source": "array({value := 1}, {value := #null}) | sort-by(.value -> :numeric | nulls-first)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.multiple",
+      "source": "array({group := \"b\", value := 1}, {group := \"a\", value := 1}, {group := \"a\", value := 2}) | sort-by(.group -> :text, .value -> :numeric | desc)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.tuple-position",
+      "source": "array(T(1, 100), T(2, 120), T(4, 75), T(3, 110)) | sort-by($0 -> :integer)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.date",
+      "source": "array(#\"2026-02-01\", #\"2026-01-01\") | sort-by(neutral -> :date)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.time",
+      "source": "array(#\"10:00:00\", #\"09:00:00\") | sort-by(neutral -> :time)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-by.yaml:sort-by.valid.criteria.datetime",
+      "source": "array(#\"2026-01-01T10:00:00\", #\"2026-01-01T09:00:00\") | sort-by(neutral -> :datetime)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-key.yaml:sort-key.valid.construction.single",
+      "source": "sort-key(sort-term(42, compare-numeric~))"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-key.yaml:sort-key.valid.construction.multiple",
+      "source": "sort-key(sort-term(\"Ada\", compare-ordinal~) | asc, sort-term(42, compare-numeric~) | desc | nulls-first)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-key.yaml:sort-key.valid.construction.round-trip",
+      "source": "sort-key(sort-term(1, compare-numeric~), sort-term(\"x\", compare-ordinal~))"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-key.yaml:sort-key.valid.construction.spread",
+      "source": "sort-key(sort-term(1, compare-numeric~), ...{})"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-table.yaml:sort-table.valid.normalization.empty",
+      "source": "array() | sort-table"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-table.yaml:sort-table.valid.normalization.rows",
+      "source": "array((sort-key(sort-term(2, compare-numeric~) | desc) => \"b\"), (sort-key(sort-term(1, compare-numeric~) | desc) => \"a\")) | sort-table"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-term.yaml:sort-term.valid.construction.defaults",
+      "source": "sort-term(42, compare-numeric~)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort-term.yaml:sort-term.valid.construction.null-value",
+      "source": "sort-term(#null, compare-ordinal~)"
+    },
+    {
+      "id": "conformance/functions/sorting/sort.yaml:sort.valid.rows.empty",
+      "source": "array() | sort-table | sort"
+    },
+    {
+      "id": "conformance/functions/sorting/sort.yaml:sort.valid.rows.numeric-ascending",
+      "source": "array((sort-key(sort-term(2, compare-numeric~)) => \"b\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\")) | sort-table | sort"
+    },
+    {
+      "id": "conformance/functions/sorting/sort.yaml:sort.valid.rows.numeric-descending",
+      "source": "array((sort-key(sort-term(1, compare-numeric~) | desc) => \"a\"), (sort-key(sort-term(2, compare-numeric~) | desc) => \"b\")) | sort-table | sort"
+    },
+    {
+      "id": "conformance/functions/sorting/sort.yaml:sort.valid.rows.nulls-first",
+      "source": "array((sort-key(sort-term(1, compare-numeric~) | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | nulls-first) => \"null\")) | sort-table | sort"
+    },
+    {
+      "id": "conformance/functions/sorting/sort.yaml:sort.valid.rows.lexicographic",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~)) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~)) => \"a2\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~)) => \"a1\")) | sort-table | sort"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.empty.count-0",
+      "source": "array() | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.empty.count-1",
+      "source": "array() | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.empty.count-2",
+      "source": "array() | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.empty.count-3",
+      "source": "array() | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.empty.count-20",
+      "source": "array() | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.single.count-0",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.single.count-1",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.single.count-2",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.single.count-3",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.single.count-20",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.no-ties.count-0",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.no-ties.count-1",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.no-ties.count-2",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.no-ties.count-3",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.no-ties.count-20",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.ties.count-0",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.ties.count-1",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.ties.count-2",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.ties.count-3",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.ties.count-20",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.all-tied.count-0",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.all-tied.count-1",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.all-tied.count-2",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.all-tied.count-3",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.all-tied.count-20",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.numeric-equivalence.count-0",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.numeric-equivalence.count-1",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.numeric-equivalence.count-2",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.numeric-equivalence.count-3",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.numeric-equivalence.count-20",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-last.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-last.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-last.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-last.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-last.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-first-descending.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-first-descending.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-first-descending.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-first-descending.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.nulls-first-descending.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.lexicographic.count-0",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top-with-ties(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.lexicographic.count-1",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top-with-ties(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.lexicographic.count-2",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top-with-ties(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.lexicographic.count-3",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top-with-ties(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top-with-ties.yaml:top-with-ties.valid.rows.lexicographic.count-20",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top-with-ties(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.empty.count-0",
+      "source": "array() | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.empty.count-1",
+      "source": "array() | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.empty.count-2",
+      "source": "array() | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.empty.count-3",
+      "source": "array() | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.empty.count-20",
+      "source": "array() | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.single.count-0",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.single.count-1",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.single.count-2",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.single.count-3",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.single.count-20",
+      "source": "array((sort-key(sort-term(7, compare-numeric~)) => \"only\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.no-ties.count-0",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.no-ties.count-1",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.no-ties.count-2",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.no-ties.count-3",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.no-ties.count-20",
+      "source": "array((sort-key(sort-term(3, compare-numeric~)) => \"c\"), (sort-key(sort-term(1, compare-numeric~)) => \"a\"), (sort-key(sort-term(2, compare-numeric~)) => \"b\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.ties.count-0",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.ties.count-1",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.ties.count-2",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.ties.count-3",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.ties.count-20",
+      "source": "array((sort-key(sort-term(80, compare-numeric~) | desc) => \"Dave\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Alice\"), (sort-key(sort-term(100, compare-numeric~) | desc) => \"Bob\"), (sort-key(sort-term(90, compare-numeric~) | desc) => \"Carol\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.all-tied.count-0",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.all-tied.count-1",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.all-tied.count-2",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.all-tied.count-3",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.all-tied.count-20",
+      "source": "array((sort-key(sort-term(1, compare-numeric~)) => \"first\"), (sort-key(sort-term(1, compare-numeric~)) => \"second\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.numeric-equivalence.count-0",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.numeric-equivalence.count-1",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.numeric-equivalence.count-2",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.numeric-equivalence.count-3",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.numeric-equivalence.count-20",
+      "source": "array((sort-key(sort-term(0, compare-numeric~)) => \"integer\"), (sort-key(sort-term(0.0, compare-numeric~)) => \"decimal\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-last.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-last.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-last.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-last.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-last.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~)) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~)) => \"one\"), (sort-key(sort-term(#null, compare-numeric~)) => \"second-null\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-first-descending.count-0",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-first-descending.count-1",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-first-descending.count-2",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-first-descending.count-3",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.nulls-first-descending.count-20",
+      "source": "array((sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"first-null\"), (sort-key(sort-term(1, compare-numeric~) | desc | nulls-first) => \"one\"), (sort-key(sort-term(#null, compare-numeric~) | desc | nulls-first) => \"second-null\"), (sort-key(sort-term(2, compare-numeric~) | desc | nulls-first) => \"two\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.lexicographic.count-0",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top(0)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.lexicographic.count-1",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top(1)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.lexicographic.count-2",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top(2)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.lexicographic.count-3",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top(3)"
+    },
+    {
+      "id": "conformance/functions/sorting/top.yaml:top.valid.rows.lexicographic.count-20",
+      "source": "array((sort-key(sort-term(\"b\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"b1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-first\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(1, compare-numeric~) | desc) => \"a1\"), (sort-key(sort-term(\"a\", compare-ordinal~), sort-term(2, compare-numeric~) | desc) => \"a2-second\")) | sort-table | top(20)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.scalar.integer",
+      "source": "coerce(:integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.scalar.text",
+      "source": "coerce(:text)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.first",
+      "source": "coerce(:integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.positional",
+      "source": "coerce(:text, :integer, :boolean)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.trailing",
+      "source": "coerce(:integer, :text)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.selective-first",
+      "source": "coerce($0 -> :integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.selective-second",
+      "source": "coerce($1 -> :integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.extra-positional",
+      "source": "coerce(:text, :integer, :boolean)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.tuple.missing-position",
+      "source": "coerce($2 -> :integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.pair.tuple",
+      "source": "coerce(:tuple)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.record.selective",
+      "source": "coerce(age -> :integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.record.multiple",
+      "source": "coerce(name -> :text, age -> :integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.ordering.less-to-integer",
+      "source": "coerce(:integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.ordering.equal-to-numeric",
+      "source": "coerce(:numeric)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.ordering.greater-to-integer",
+      "source": "coerce(:integer)"
+    },
+    {
+      "id": "conformance/functions/special/coerce.yaml:coerce.valid.type-directed.ordering.invalid-text",
+      "source": "coerce(:ordering)"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.matched",
+      "source": "recode(!{(\"A\" => 1), (\"B\" => 2)})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.unmatched",
+      "source": "recode(!{(\"A\" => 1)})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.empty",
+      "source": "recode(!{})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.null-key",
+      "source": "#null | recode(!{(#null => \"missing\")})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.null-value",
+      "source": "recode(!{(\"A\" => #null)})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.null-unmatched",
+      "source": "#null | recode(!{})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.structural-key",
+      "source": "{1, 2} | recode(!{({1, 2} => \"match\")})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.structured-value",
+      "source": "recode(!{(\"A\" => {code := 1})})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.expression",
+      "source": "recode(dictionary((\"A\" => 1), (\"B\" => 2)))"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.named",
+      "source": "recode(mapping := !{(\"A\" => 1)})"
+    },
+    {
+      "id": "conformance/functions/special/recode.yaml:recode.valid.mapping.enclosing",
+      "source": "{code := \"A\", status-codes := !{(\"A\" => 1)}} | .code | recode(^.status-codes)"
+    },
+    {
+      "id": "conformance/functions/structure/walk.yaml:walk.array.nested-text",
+      "source": "trim"
+    },
+    {
+      "id": "conformance/functions/text/parse-json.yaml:parse-json.fields.text.object",
+      "source": "parse-json | field(\"name\")"
+    },
+    {
+      "id": "conformance/functions/text/parse-json.yaml:parse-json.fields.text.nested",
+      "source": "parse-json | nested-field(\"child\", \"name\")"
+    },
+    {
+      "id": "conformance/functions/text/parse-json.yaml:parse-json.fields.text.missing",
+      "source": "parse-json | field(\"name\")"
+    },
+    {
+      "id": "conformance/functions/text/parse-json.yaml:parse-json.fields.text.duplicate",
+      "source": "parse-json | field(\"name\")"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.remaining",
+      "source": "split-lengths(5, 3)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.forty",
+      "source": "split-lengths(5, 3, 13)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.exact",
+      "source": "split-lengths(5, 3)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.short",
+      "source": "split-lengths(5, 3)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.exhausted",
+      "source": "split-lengths(5, 3)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.none",
+      "source": "split-lengths"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.empty-call",
+      "source": "split-lengths()"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.empty",
+      "source": "split-lengths(5)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.literal-empty",
+      "source": "split-lengths(5)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.null",
+      "source": "split-lengths(5)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.blank",
+      "source": "split-lengths(1)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.whitespace",
+      "source": "split-lengths(2, 1)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.punctuation",
+      "source": "split-lengths(2, 1)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.unicode",
+      "source": "split-lengths(1, 2)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.numeric",
+      "source": "split-lengths(2)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.spread",
+      "source": "split-lengths(1, ...{2, 3})"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.empty-spread",
+      "source": "split-lengths(...{})"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.zero",
+      "source": "split-lengths(0)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.negative",
+      "source": "split-lengths(-1)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.invalid-after-end",
+      "source": "split-lengths(5, 0)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.invalid-empty",
+      "source": "split-lengths(0)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.fraction",
+      "source": "split-lengths(1.5)"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.invalid-text",
+      "source": "split-lengths(\"invalid\")"
+    },
+    {
+      "id": "conformance/functions/text/split-lengths.yaml:split-lengths.partition.nested",
+      "source": "split-lengths(...{1, {2}})"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.vowels",
+      "source": "split-while(!(($0 | last-chars(1) | matches-regex(\"(?i)^[aeiouy]$\")) |XOR ($1 | matches-regex(\"(?i)^[aeiouy]$\"))))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.spaces",
+      "source": "split-while(!(($0 | matches-regex(\" {2,}$\")) |AND ($1 | matches-regex(\"^[A-Za-z]$\"))))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.trim",
+      "source": "split-while(!(($0 | matches-regex(\" {2,}$\")) |AND ($1 | matches-regex(\"^[A-Za-z]$\")))) | map(trim)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.trim-shorthand",
+      "source": "split-while(!(($0 | matches-regex(\" {2,}$\")) |AND ($1 | matches-regex(\"^[A-Za-z]$\")))) |> trim"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.size",
+      "source": "split-while($0 | length | is-less-than(3))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.candidate",
+      "source": "split-while($1 | !matches-regex(\"(?-i)^[A-Z]$\"))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.consecutive",
+      "source": "split-while($1 | !matches-regex(\"(?-i)^[A-Z]$\"))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.always",
+      "source": "split-while($1 | is-null | not)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.never",
+      "source": "split-while($1 | matches-regex(\"^$\"))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.empty",
+      "source": "split-while($0 | length)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.literal-empty",
+      "source": "split-while($0 | length)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.null",
+      "source": "split-while($0 | length)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.singleton",
+      "source": "split-while($0 | length)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.blank",
+      "source": "split-while($0 | length)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.whitespace",
+      "source": "split-while($0 | chars | count | is-less-than(2))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.parentheses",
+      "source": "split-while($0 | length | is-less-than(2))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.unicode",
+      "source": "split-while($0 | length | is-less-than(2))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.numeric",
+      "source": "split-while($0 | length | is-less-than(2))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.nonboolean",
+      "source": "split-while($0 | length)"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.partition.named",
+      "source": "split-while(operation := ($0 | length | is-less-than(3)))"
+    },
+    {
+      "id": "conformance/functions/text/split-while.yaml:split-while.explicit-binding.direction",
+      "source": "split-while(starts-with~)"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.empty",
+      "source": "text()"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.single",
+      "source": "text(\"foo\")"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.multiple",
+      "source": "text(\"foo\", \"bar\")"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.heterogeneous",
+      "source": "text(1, \" / \", 2)"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.record-fields",
+      "source": "text(.lastName, \", \", .firstName)"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.function-call",
+      "source": "text(\"Result: \", add(1, 2))"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.input-spread",
+      "source": "text(\"foo\", ..., \"bar\")"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.inline-spread",
+      "source": "text(\"foo\", ...{\"Nikola\", \"Tesla\"}, \"bar\")"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.multiple-spreads",
+      "source": "text(...{\"Nikola\"}, \" + \", ...{\"Tesla\"})"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.empty-spread",
+      "source": "text(\"foo\", ...{}, \"bar\")"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.spread-pipeline",
+      "source": "text(\"foo\", ...({\"Nikola\", \"Tesla\"} |> prepend-space))"
+    },
+    {
+      "id": "conformance/functions/text/text.yaml:text.valid.variadic-values.non-spread-array",
+      "source": "text({\"Nikola\", \"Tesla\"})"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:current-stage",
+      "source": "^$1"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:current-argument-after-transformation",
+      "source": "$0 | add(^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:enclosing-stage",
+      "source": "apply(T(1, 2) | ^^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:nested-current",
+      "source": "apply(T(1, 2) | ^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:enclosing-argument",
+      "source": "apply(T(1, 2) | $0 | add(^^$1))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:multiple-enclosing",
+      "source": "apply(T(1, 2) | apply(T(3, 4) | ^^^$1))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:grouping-and-stages",
+      "source": "($0 | add(5)) | ((^$1))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:sibling-invocations-and-return",
+      "source": "apply(T(1, 2) | ^^$0) | apply(T(3, 4) | ^^$1) | add(^$0)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:selected-null-element",
+      "source": "apply(T(1, #null) | ^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:selected-null-input",
+      "source": "apply(#null | ^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:selected-non-tuple",
+      "source": "apply(42 | ^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:selected-out-of-range",
+      "source": "apply(T(1, 2) | ^$2)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:missing-scope-stage",
+      "source": "^^$1"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:missing-scope-argument",
+      "source": "coalesce(^^$1, -1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:intermediate-null-scope",
+      "source": "apply(#null | apply(T(1, 2) | ^^$1))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:skip-intermediate-null-explicitly",
+      "source": "apply(#null | apply(T(1, 2) | ^^^$1))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:unqualified-stage-unchanged",
+      "source": "$0 | $1"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:grouped-argument",
+      "source": "$0 | add(((^$1)))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:map-current",
+      "source": "map(^$1) | sum"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:map-enclosing",
+      "source": "$0 | map(^$0 | add(^^$1)) | sum"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:map-stage-enclosing",
+      "source": "$0 | map(^^$1) | sum"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:enclosing-non-tuple",
+      "source": "apply(T(1, 2) | ^^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:enclosing-out-of-range",
+      "source": "apply(T(1, 2, 3) | ^^$2)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:null-root",
+      "source": "apply(T(1, 2) | ^^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:nested-past-available-depth",
+      "source": "apply(T(1, 2) | ^^^$1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:unqualified-arguments-in-explicit-expression-unchanged",
+      "source": "apply(5 | power($0) | add(2) | nth-root($1))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:predicate-argument",
+      "source": "$0 | filter(greater-than(^^$1)) | sum"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple-scope.yaml:predicate-pipeline",
+      "source": "$0 | filter(^$1 | greater-than(^^$1)) | map(^$0) | sum"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.empty",
+      "source": "tuple()"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.single",
+      "source": "tuple(1)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.multiple",
+      "source": "tuple(1, 2, 3)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.heterogeneous",
+      "source": "tuple(1, \"a\", #true)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.all-dimension",
+      "source": "tuple(\"#all\", #all)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.spread",
+      "source": "tuple(...{1, 2, 3}, 4)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.multiple-spreads",
+      "source": "tuple(...{1, 2}, ...{3, 4})"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.empty-spread",
+      "source": "tuple(...{})"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.implicit-input-spread",
+      "source": "{1, 2, 3} | tuple(0, ..., 4)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.explicit-input-spread",
+      "source": "{1, 2, 3} | tuple(0, ...@_, 4)"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variadic-values.mapped-spread",
+      "source": "tuple(...({1, 2, 3} |> multiply(10)))"
+    },
+    {
+      "id": "conformance/functions/tuple/tuple.yaml:tuple.valid.variable-spread.array",
+      "source": "tuple(0, ...@values, 4)"
+    },
+    {
+      "id": "conformance/functions/vector/vector.yaml:vector.valid.components.empty",
+      "source": "V()"
+    },
+    {
+      "id": "conformance/functions/vector/vector.yaml:vector.valid.components.integer",
+      "source": "V(1, 2, 3)"
+    },
+    {
+      "id": "conformance/functions/vector/vector.yaml:vector.valid.components.fractional",
+      "source": "V(0.5, -2, 10)"
+    },
+    {
+      "id": "conformance/functions/vector/vector.yaml:vector.valid.components.short-syntax",
+      "source": "V(1, 2, 3)"
+    },
+    {
+      "id": "conformance/functions/vector/vector.yaml:vector.valid.components.vector-spread",
+      "source": "V(...V(1, 2), 3)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.shared-key",
+      "source": "{id := 2} | exists({{id := 1}, {id := 2}}, .id)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.distinct-keys",
+      "source": "{id := 2} | exists({{customer-id := 2}}, .id, .customer-id)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.missing",
+      "source": "2 | exists({1, 3}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.empty",
+      "source": "2 | exists({}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.null-key",
+      "source": "#null | exists({#null}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.structural-key",
+      "source": "T(1, \"BE\") | exists({T(2, \"BE\"), T(1, \"BE\")}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.array.named",
+      "source": "{id := 2} | exists(right-key := .customer-id, right := {{customer-id := 2}}, left-key := .id)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.grouping.empty-bucket",
+      "source": "1 | exists(#{(1 => {})}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.grouping.missing",
+      "source": "2 | exists(#{(1 => {2})}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.grouping.empty",
+      "source": "1 | exists(#{}, @_)"
+    },
+    {
+      "id": "conformance/predicates/array/exists.yaml:exists.grouping.group-by",
+      "source": "{id := 1} | exists({{customer-id := 1}} | group-by(.customer-id), .id)"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:1",
+      "source": "even |and greater-than(5)"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:2",
+      "source": "even |or less-than(0)"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:3",
+      "source": "even |xor odd"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:4",
+      "source": "V(1, 2)"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:5",
+      "source": "@groups |#> reverse"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:6",
+      "source": "1 ?> add(2)"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:7",
+      "source": "switch(#true => 1, _ => 0)"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:8",
+      "source": "upper | @transform"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:9",
+      "source": "#\"42\":integer"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:10",
+      "source": "#less"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:11",
+      "source": "even |and odd"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:12",
+      "source": "even |Or odd"
+    },
+    {
+      "id": "ExpressionParserTest.cs:TestCase:13",
+      "source": "even |XoR odd"
+    },
+    {
+      "id": "ExpressionParserTest.cs:Parse:1",
+      "source": "upper"
+    },
+    {
+      "id": "ExpressionParserTest.cs:Parse:2",
+      "source": "equal-to(\"|and\")"
+    },
+    {
+      "id": "ExpressionParserTest.cs:Parse:3",
+      "source": "greater-than(^^.threshold) | suffix(\"^^.literal\")"
+    },
+    {
+      "id": "ExpressionParserTest.cs:Parse:4",
+      "source": "(left, right) :> @left | add(@right)"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:1",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-same-instant(#\"2026-07-15T08:00:00Z\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:2",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | is-before(#\"2026-07-14T23:00:00Z\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:3",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-after(#\"2026-07-15T08:00:00\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:4",
+      "source": "#\"2026-07-15T10:00:00\" | is-same-instant(#\"2026-07-15T10:00:00+02:00\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:5",
+      "source": "#\"2026-07-15T00:00:00+02:00\" | is-on-the-day"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:6",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-contained-in(I[#\"2026-07-15T08:00:00Z\", #\"2026-07-15T09:00:00Z\"])"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:7",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-after-or-same-instant(#\"2026-07-15T08:00:00Z\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:8",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-before-or-same-instant(#\"2026-07-15T08:00:00Z\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:9",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-contained-in(I[#\"2026-07-15T08:00:00Z\", #\"2026-07-15T09:00:00Z\"))"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:10",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-contained-in(I(#\"2026-07-15T08:00:00Z\", #\"2026-07-15T09:00:00Z\"])"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/ComparisonTest.cs:TestCase:11",
+      "source": "#\"2024-01-01T00:00:00+02:00\" | is-leap-year"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:1",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | hour-of-day"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:2",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | day-of-month"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:3",
+      "source": "#\"2026-01-31T23:59:59.1234567-03:30\" | next-month"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:4",
+      "source": "#\"2024-02-29T01:00:00.1234567+02:00\" | change-of-year(2025)"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:5",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | first-of-month"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:6",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | floor-hour"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:7",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | next-day | to-offset(\"+00:00\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TemporalFunctionsTest.cs:TestCase:8",
+      "source": "#\"2026-07-15T00:30:00+02:00\" | clamp(#\"2026-07-15T00:00:00Z\", #\"2026-07-15T12:00:00Z\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TimeZoneFunctionsTest.cs:TestCase:1",
+      "source": "#\"2026-07-15T10:00:00\" | set-to-offset(\"+02:00\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TimeZoneFunctionsTest.cs:TestCase:2",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | to-offset(\"-03:30\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/TimeZoneFunctionsTest.cs:TestCase:3",
+      "source": "#\"2026-07-15T10:00:00Z\" | utc-to-local(\"Europe/Brussels\")"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/IntervalTest.cs:TestCase:1",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-contained-in(I[-INF, #\"2026-07-15T08:00:00Z\"])"
+    },
+    {
+      "id": "Expressif.Library.Testing/Temporal/IntervalTest.cs:TestCase:2",
+      "source": "#\"2026-07-15T10:00:00+02:00\" | is-contained-in(I[#\"2026-07-15T08:00:00Z\", +INF])"
+    }
+  ],
+  "semanticErrorCases": [
+    "expand.invalid.selection.number",
+    "expand.invalid.selection.text",
+    "expand.invalid.selection.array",
+    "expand.invalid.selection.tuple",
+    "rename-fields.invalid.collision.renamed",
+    "rename-fields.invalid.collision.untouched",
+    "rename-fields.invalid.collision.untouched-first",
+    "set-private.invalid.collision.selected",
+    "set-private.invalid.collision.all",
+    "set-public.invalid.collision.selected",
+    "set-public.invalid.collision.all",
+    "compare-date.valid.ordering.invalid",
+    "compare-datetime.valid.ordering.invalid",
+    "compare-numeric.valid.ordering.invalid",
+    "compare-time.valid.ordering.invalid"
+  ]
+}

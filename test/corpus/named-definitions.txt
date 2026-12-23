@@ -1,0 +1,191 @@
+===============
+Named definitions with entry
+===============
+
+%define normalize-name = trim | upper;
+%define short-name = &normalize-name | first-chars(3);
+"alphabet" | &short-name
+
+---
+
+(source_file
+  (named_definition
+    (definition_name)
+    (root_expression
+      (open_expression
+        (function_call
+          (function_name))
+        (function_call
+          (function_name)))))
+  (named_definition
+    (definition_name)
+    (root_expression
+      (open_expression
+        (named_invocation
+          (definition_name))
+        (function_call
+          (function_name)
+          (argument_list
+            (positional_argument
+              (numeric_literal)))))))
+  (root_expression
+    (closed_expression
+      (double_quoted_literal
+        (double_quoted_content))
+      (named_invocation
+        (definition_name)))))
+
+===============
+Definition only with a quoted semicolon
+===============
+
+%define semicolon = ";";
+
+---
+
+(source_file
+  (named_definition
+    (definition_name)
+    (root_expression
+      (closed_expression
+        (double_quoted_literal
+          (double_quoted_content))))))
+
+===============
+Named invocation argument
+===============
+
+map(&short-name(5))
+
+---
+
+(source_file
+  (root_expression
+    (open_expression
+      (function_call
+        (function_name)
+        (argument_list
+          (positional_argument
+            (open_expression
+              (named_invocation
+                (definition_name)
+                (argument_list
+                  (positional_argument
+                    (numeric_literal)))))))))))
+
+===============
+Named definition with full contracts
+===============
+
+%define (in -> :text, length -> :integer) :> short-name(length -> :integer! = 3) -> :text! = $in | &normalize-name | first-chars($length) | last-chars(@length);
+
+---
+
+(source_file
+  (named_definition
+    (definition_receiver
+      (definition_receiver_component
+        (definition_name)
+        (definition_contract
+          (type_literal)))
+      (definition_receiver_component
+        (definition_name)
+        (definition_contract
+          (type_literal))))
+    (definition_name)
+    (definition_parameter_list
+      (definition_parameter
+        (definition_name)
+        (definition_contract
+          (type_literal))
+        (numeric_literal)))
+    (definition_contract
+      (type_literal))
+    (root_expression
+      (open_expression
+        (named_tuple_reference)
+        (named_invocation
+          (definition_name))
+        (function_call
+          (function_name)
+          (argument_list
+            (positional_argument
+              (named_tuple_reference))))
+        (function_call
+          (function_name)
+          (argument_list
+            (positional_argument
+              (variable))))))))
+
+===============
+Named definition with strict receiver
+===============
+
+%define :text! :> short-name(length -> :integer! = 3) -> :text! = first-chars(@length);
+
+---
+
+(source_file
+  (named_definition
+    (definition_receiver
+      (definition_contract
+        (type_literal)))
+    (definition_name)
+    (definition_parameter_list
+      (definition_parameter
+        (definition_name)
+        (definition_contract
+          (type_literal))
+        (numeric_literal)))
+    (definition_contract
+      (type_literal))
+    (root_expression
+      (open_expression
+        (function_call
+          (function_name)
+          (argument_list
+            (positional_argument
+              (variable))))))))
+
+===============
+Definition missing terminator
+:error
+===============
+
+%define short-name = upper
+
+---
+
+(source_file)
+
+===============
+Definition missing body
+:error
+===============
+
+%define short-name = ;
+
+---
+
+(source_file)
+
+===============
+Nested definition invalid
+:error
+===============
+
+map(%define short-name = upper;)
+
+---
+
+(source_file)
+===============
+Comment-only document
+===============
+
+// comment only
+
+---
+
+(source_file
+  (line_comment))

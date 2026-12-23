@@ -32,6 +32,7 @@
 
   <ItemGroup>
     <Content Include="..\..\..\src\node-types.json" Link="node-types.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\test\compatibility\expressif-v3-expressions.json" Link="expressif-v3-expressions.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="CopyExpressifGrammar" AfterTargets="Build" Condition="'$(TargetFramework)' != '' And '$(PackageVersionUnderTest)' == ''">

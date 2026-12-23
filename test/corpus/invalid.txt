@@ -17,7 +17,8 @@ foo1
 
 ---
 
-(ERROR)
+(source_file
+  (ERROR))
 
 ==================
 Function name cannot start with a hyphen
@@ -27,9 +28,10 @@ Function name cannot start with a hyphen
 
 ---
 
-(ERROR
-  (UNEXPECTED 'f')
-  (function_name))
+(source_file
+  (ERROR
+    (UNEXPECTED 'f')
+    (function_name)))
 
 ==================
 Function name cannot end with a hyphen
@@ -61,8 +63,9 @@ Empty variable
 
 ---
 
-(ERROR
-  (UNEXPECTED '\n'))
+(source_file
+  (ERROR
+    (UNEXPECTED '\n')))
 
 ==================
 Empty constant reference
@@ -72,8 +75,9 @@ Empty constant reference
 
 ---
 
-(ERROR
-  (UNEXPECTED '\n'))
+(source_file
+  (ERROR
+    (UNEXPECTED '\n')))
 
 ==================
 Incoming value cannot have a suffix
@@ -94,8 +98,9 @@ Constant reference cannot start with an underscore
 
 ---
 
-(ERROR
-  (UNEXPECTED '_'))
+(source_file
+  (ERROR
+    (UNEXPECTED '_')))
 
 ==================
 Variable cannot start with a digit
@@ -225,8 +230,9 @@ Boolean literal is case-sensitive
 
 ---
 
-(ERROR
-  (function_name))
+(source_file
+  (ERROR
+    (function_name)))
 
 ==================
 Double-quoted literal cannot contain a newline
@@ -283,8 +289,9 @@ Legacy property reference is rejected
 
 ---
 
-(ERROR
-  (function_name))
+(source_file
+  (ERROR
+    (function_name)))
 
 ==================
 Map shorthand operator must be contiguous
@@ -373,8 +380,9 @@ Original input marker requires a selector
 
 ---
 
-(ERROR
-  (UNEXPECTED '\n'))
+(source_file
+  (ERROR
+    (UNEXPECTED '\n')))
 
 ==================
 Tuple projection requires an index
@@ -385,11 +393,7 @@ $
 ---
 
 (source_file
-  (root_expression
-    (open_expression
-      (tuple_projection
-        (from_start)
-        (MISSING tuple_index)))))
+  (ERROR))
 
 ==================
 End-relative tuple projection requires an index
