@@ -65,6 +65,8 @@ jobs:
   parser:
     name: Test Tree-sitter parser
     runs-on: ubuntu-latest
+    outputs:
+      tree_sitter_ref: ${{ steps.tree-sitter.outputs.ref }}
 
     steps:
       - name: Check out repository
@@ -72,8 +74,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read locked Tree-sitter CLI version
+        id: tree-sitter
+        shell: pwsh
+        run: |
+          $lock = Get-Content package-lock.json -Raw | ConvertFrom-Json
+          $version = $lock.packages.'node_modules/tree-sitter-cli'.version
+          "ref=v$version" >> $env:GITHUB_OUTPUT
+
       - name: Set up Tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ steps.tree-sitter.outputs.ref }}
 
       - name: Test parser
         uses: tree-sitter/parser-test-action@v3
@@ -113,6 +125,8 @@ jobs:
 
       - name: Set up Tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ needs.parser.outputs.tree_sitter_ref }}
 
       - name: Build native grammar library
         shell: pwsh
