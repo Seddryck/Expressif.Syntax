@@ -386,8 +386,15 @@ For every push to `main`, CI builds, tests, and collects the distributable artif
 
 Each GitHub release contains the distributable artifacts collected by CI after package validation:
 
-* the C# NuGet package
-* the native parser source archive
+* `Expressif.Syntax.<version>.nupkg` contains the C# NuGet package.
+* `expressif-syntax-<version>.tgz` contains the npm package for `@expressif/syntax`.
+* `expressif-syntax-parser-c-<version>.tar.gz` contains the portable generated Expressif C parser sources, external scanner, headers and CMake build files.
+* `expressif_syntax-<python-version>-cp310-abi3-linux_x86_64.whl` is the Linux x64 Python wheel.
+* `expressif_syntax-<python-version>.tar.gz` is the Python source distribution.
+
+Python filenames use the normalized Python version (for example, `1.0.0-beta.28` becomes `1.0.0b28`).
+CI installs the npm tarball and each Python distribution in separate consumer environments.
+A failed binding check or an unexpected file in the release bundle blocks GitHub and NuGet publication.
 
 Only the C# package is currently published to an external registry. NuGet publication uses GitHub OIDC trusted publishing to obtain a short-lived API key, so no long-lived NuGet API key is stored in the repository. Configure the trusted publishing policy on [NuGet.org](https://www.nuget.org/) with these values:
 

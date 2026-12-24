@@ -9,12 +9,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Preserve GitVersion's representation when Python accepts it. Packaging tools may
-# normalize the value in the generated package metadata, as permitted by PEP 440.
-python -c 'from packaging.version import Version; Version(__import__("sys").argv[1])' $Version 2>$null
+# Match the version in the built wheel and sdist, including normalized prereleases.
+$normalized = python -c 'from packaging.version import Version; import sys; print(Version(sys.argv[1]))' $Version 2>$null
 if ($LASTEXITCODE -eq 0) {
-    $Version
-    exit 0
+    return $normalized
 }
 
 if ($RequirePep440) {

@@ -8,7 +8,9 @@ param(
 
     [string] $NativeAssetsDirectory = '',
 
-    [switch] $RequirePublishablePythonVersion
+    [switch] $RequirePublishablePythonVersion,
+
+    [switch] $BindingsOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,9 +31,9 @@ New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
 try {
     Push-Location $repositoryRoot
 
-    npm version $Version --no-git-tag-version --allow-same-version
+    npm version $Version --no-git-tag-version --allow-same-version | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'npm version failed.' }
-    npm pack --pack-destination $outputPath
+    npm pack --pack-destination $outputPath | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'npm pack failed.' }
 
     $pythonVersionPattern = '(?m)^version = "[^"]+"\r?$'
@@ -40,8 +42,12 @@ try {
     }
     $versionedPyproject = $originalPyproject -replace $pythonVersionPattern, "version = `"$pythonVersion`""
     Set-Content -LiteralPath $pyprojectPath -Value $versionedPyproject -NoNewline
-    python -m build --sdist --wheel --outdir $outputPath
+    python -m build --sdist --wheel --outdir $outputPath | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'Python packaging failed.' }
+
+    if ($BindingsOnly) {
+        return $pythonVersion
+    }
 
     $dotnetPackArguments = @(
         'pack'
@@ -58,9 +64,7 @@ try {
     dotnet @dotnetPackArguments
     if ($LASTEXITCODE -ne 0) { throw 'NuGet packaging failed.' }
 
-    $nativeArchive = Join-Path $outputPath "tree-sitter-expressif-c-$Version.tar.gz"
-    tar -czf $nativeArchive CMakeLists.txt bindings/c src/parser.c src/tree_sitter
-    if ($LASTEXITCODE -ne 0) { throw 'Native parser packaging failed.' }
+    & (Join-Path $PSScriptRoot 'New-NativeArchive.ps1') -Version $Version -OutputDirectory $OutputDirectory
 }
 finally {
     Pop-Location
