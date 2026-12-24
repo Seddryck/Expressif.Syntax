@@ -335,6 +335,66 @@ jobs:
           --no-restore
           -p:PackageVersionUnderTest='${{ needs.version.outputs.semver }}'
 
+  bindings:
+    name: Build and test npm and Python packages
+    needs: [version, parser]
+    runs-on: ubuntu-latest
+    outputs:
+      python_version: ${{ steps.pack.outputs.python_version }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Pack bindings
+        id: pack
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.version.outputs.semver }}
+          REQUIRE_RELEASE: ${{ (github.ref == 'refs/heads/main' && needs.version.outputs.patch == '0') || github.ref == 'refs/heads/feat/v1.0' }}
+        run: |
+          python -m pip install build packaging
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to install packaging tools.' }
+          $pythonVersion = ./scripts/package.ps1 -Version $env:VERSION -BindingsOnly `
+            -RequirePublishablePythonVersion:($env:REQUIRE_RELEASE -eq 'true')
+          "python_version=$pythonVersion" >> $env:GITHUB_OUTPUT
+
+      - name: Test installed npm tarball
+        run: |
+          consumer=$(mktemp -d)
+          runtime=$(node -p "require('./package-lock.json').packages['node_modules/tree-sitter'].version")
+          cp bindings/node/binding_test.js "$consumer/binding_test.mjs"
+          tarball=$(realpath artifacts/*.tgz)
+          cd "$consumer"
+          npm install "$tarball" "tree-sitter@$runtime"
+          node --test binding_test.mjs
+
+      - name: Test installed Python wheel and source distribution
+        run: |
+          for package in artifacts/*.whl artifacts/expressif_syntax-*.tar.gz; do
+            consumer=$(mktemp -d)
+            python -m venv "$consumer"
+            "$consumer/bin/python" -m pip install "$package" 'tree-sitter~=0.25'
+            "$consumer/bin/python" -m unittest discover -s bindings/python/tests -v
+          done
+
+      - name: Upload validated bindings
+        uses: actions/upload-artifact@v7
+        with:
+          name: bindings-${{ needs.version.outputs.semver }}
+          path: artifacts/*
+          if-no-files-found: error
+
   native-archive:
     name: Build native C archive
     needs: [version, parser]
@@ -350,19 +410,37 @@ jobs:
         shell: pwsh
         run: ./scripts/New-NativeArchive.ps1 -Version '${{ needs.version.outputs.semver }}'
 
+      - name: Compile the extracted parser sources
+        run: |
+          mkdir source
+          tar -xzf artifacts/expressif-syntax-parser-c-${{ needs.version.outputs.semver }}.tar.gz -C source
+          cmake -S source -B build
+          cmake --build build
+
       - name: Upload native C archive
         uses: actions/upload-artifact@v7
         with:
           name: native-source-${{ needs.version.outputs.semver }}
-          path: artifacts/*.tar.gz
+          path: artifacts/expressif-syntax-parser-c-${{ needs.version.outputs.semver }}.tar.gz
           if-no-files-found: error
 
   collect:
     name: Collect validated packages
-    needs: [version, consume, native-archive]
+    needs: [version, consume, native-archive, bindings]
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check out release validation
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download validated bindings
+        uses: actions/download-artifact@v8
+        with:
+          name: bindings-${{ needs.version.outputs.semver }}
+          path: artifacts
+
       - name: Download validated NuGet package
         uses: actions/download-artifact@v8
         with:
@@ -374,6 +452,12 @@ jobs:
         with:
           name: native-source-${{ needs.version.outputs.semver }}
           path: artifacts
+
+      - name: Validate release filenames
+        shell: pwsh
+        run: |
+          $names = @(Get-ChildItem -LiteralPath artifacts -File -Recurse -Name)
+          ./scripts/Assert-ReleaseAssets.ps1 -Version '${{ needs.version.outputs.semver }}' -PythonVersion '${{ needs.bindings.outputs.python_version }}' -Names $names
 
       - name: Upload package validation artifacts
         uses: actions/upload-artifact@v7
@@ -387,7 +471,7 @@ jobs:
     if: >-
       (github.ref == 'refs/heads/main' && needs.version.outputs.patch == '0') ||
       (github.ref == 'refs/heads/feat/v1.0' && startsWith(needs.version.outputs.semver, '1.0.0-beta.'))
-    needs: [version, collect]
+    needs: [version, bindings, collect]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -423,9 +507,7 @@ jobs:
         run: |
           $tag = "v$env:VERSION"
           $assets = @(Get-ChildItem -LiteralPath artifacts -File)
-          if ($assets.Count -ne 2) {
-            throw "Expected exactly two release assets, found $($assets.Count)."
-          }
+          ./scripts/Assert-ReleaseAssets.ps1 -Version $env:VERSION -PythonVersion '${{ needs.bindings.outputs.python_version }}' -Names @($assets.Name)
           $assetPaths = @($assets.FullName)
 
           $existingTag = gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" `
@@ -434,10 +516,20 @@ jobs:
             if ($existingTag -ne $env:RELEASE_SHA) {
               throw "Tag '$tag' already points to '$existingTag', not '$env:RELEASE_SHA'."
             }
-            gh release view $tag | Out-Null
+            $existingNames = @(gh release view $tag --json assets --jq '.assets[].name')
             if ($LASTEXITCODE -eq 0) {
+              # --clobber replaces matching names only. Migrate the previous C archive on a same-commit retry.
+              $legacyArchive = "tree-sitter-expressif-c-$env:VERSION.tar.gz"
+              $unknown = @($existingNames | Where-Object { $_ -cnotin $assets.Name -and $_ -cne $legacyArchive })
+              if ($unknown.Count) {
+                throw "Unexpected assets on $tag before upload: $($unknown -join ', ')."
+              }
               gh release upload $tag @assetPaths --clobber
               if ($LASTEXITCODE -ne 0) { throw "GitHub release '$tag' asset upload failed." }
+              if ($legacyArchive -cin $existingNames) {
+                gh release delete-asset $tag $legacyArchive --yes
+                if ($LASTEXITCODE -ne 0) { throw "Failed to remove '$legacyArchive' from '$tag'." }
+              }
               Write-Output "Release '$tag' already exists for this commit; refreshed its assets."
               exit 0
             }
@@ -457,6 +549,16 @@ jobs:
             --generate-notes `
             @releaseOptions
           if ($LASTEXITCODE -ne 0) { throw "GitHub release '$tag' creation failed." }
+
+      - name: Verify published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.semver }}
+        shell: pwsh
+        run: |
+          $names = @(gh release view "v$env:VERSION" --json assets --jq '.assets[].name')
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to read the published release assets.' }
+          ./scripts/Assert-ReleaseAssets.ps1 -Version $env:VERSION -PythonVersion '${{ needs.bindings.outputs.python_version }}' -Names $names
 
       - name: Log in to NuGet with trusted publishing
         id: nuget-login

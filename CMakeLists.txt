@@ -19,22 +19,25 @@ include(GNUInstallDirs)
 
 find_program(TREE_SITTER_CLI tree-sitter DOC "Tree-sitter CLI")
 
-add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
-                          "${CMAKE_CURRENT_SOURCE_DIR}/src/node-types.json"
-                   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/grammar.js"
-                   COMMAND "${TREE_SITTER_CLI}" generate grammar.js --no-parser
-                   WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                   COMMENT "Generating grammar.json")
+# Portable source archives ship generated C files without the grammar generator inputs.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/grammar.js")
+  add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
+                            "${CMAKE_CURRENT_SOURCE_DIR}/src/node-types.json"
+                     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/grammar.js"
+                     COMMAND "${TREE_SITTER_CLI}" generate grammar.js --no-parser
+                     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                     COMMENT "Generating grammar.json")
 
-add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
-                   BYPRODUCTS "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/parser.h"
-                              "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/alloc.h"
-                              "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/array.h"
-                   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
-                   COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
-                            --abi=${TREE_SITTER_ABI_VERSION}
-                   WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                   COMMENT "Generating parser.c")
+  add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
+                     BYPRODUCTS "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/parser.h"
+                                "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/alloc.h"
+                                "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/array.h"
+                     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
+                     COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
+                              --abi=${TREE_SITTER_ABI_VERSION}
+                     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                     COMMENT "Generating parser.c")
+endif()
 
 add_library(tree-sitter-expressif src/parser.c)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/scanner.c)
