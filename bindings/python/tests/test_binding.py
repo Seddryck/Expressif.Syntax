@@ -1,12 +1,17 @@
+from importlib.metadata import distribution
 from unittest import TestCase
 
+import expressif.syntax
+from expressif.syntax import language
 from tree_sitter import Language, Parser
-import tree_sitter_expressif
 
 
 class TestLanguage(TestCase):
+    def test_installed_package(self):
+        self.assertEqual(distribution("expressif-syntax").name, "expressif-syntax")
+        self.assertIs(language, expressif.syntax.language)
+        self.assertIn("function_name", expressif.syntax.HIGHLIGHTS_QUERY)
+
     def test_can_load_grammar(self):
-        try:
-            Parser(Language(tree_sitter_expressif.language()))
-        except Exception:
-            self.fail("Error loading Expressif grammar")
+        parser = Parser(Language(language()))
+        self.assertFalse(parser.parse(b"select($-1)").root_node.has_error)

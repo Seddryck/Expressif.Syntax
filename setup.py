@@ -1,17 +1,17 @@
 from os import path
 from sysconfig import get_config_var
 
-from setuptools import Extension, find_packages, setup
+from setuptools import Extension, find_namespace_packages, setup
 from setuptools.command.build import build
 from setuptools.command.build_ext import build_ext
 from setuptools.command.egg_info import egg_info
-from wheel.bdist_wheel import bdist_wheel
+from setuptools.command.bdist_wheel import bdist_wheel
 
 
 class Build(build):
     def run(self):
         if path.isdir("queries"):
-            dest = path.join(self.build_lib, "tree_sitter_expressif", "queries")
+            dest = path.join(self.build_lib, "expressif", "syntax", "queries")
             self.copy_tree("queries", dest)
         super().run()
 
@@ -46,18 +46,18 @@ class EggInfo(egg_info):
 
 
 setup(
-    packages=find_packages("bindings/python"),
+    packages=find_namespace_packages("bindings/python", include=["expressif.syntax"]),
     package_dir={"": "bindings/python"},
     package_data={
-        "tree_sitter_expressif": ["*.pyi", "py.typed"],
-        "tree_sitter_expressif.queries": ["*.scm"],
+        "expressif.syntax": ["*.pyi", "py.typed"],
+        "expressif.syntax.queries": ["*.scm"],
     },
-    ext_package="tree_sitter_expressif",
+    ext_package="expressif.syntax",
     ext_modules=[
         Extension(
             name="_binding",
             sources=[
-                "bindings/python/tree_sitter_expressif/binding.c",
+                "bindings/python/expressif/syntax/binding.c",
                 "src/parser.c",
             ],
             define_macros=[
