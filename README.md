@@ -330,6 +330,19 @@ Scoped tuple access (`^$1`, `^^$1`) stays distinct from from-end access (`$-1`, 
 This correction supports Expressif #980–#982 and its runtime integration PR #988.
 The corrected package is published by the main-branch release workflow after merge.
 
+## Python
+
+Install the Python binding and its Tree-sitter runtime with `pip install "expressif-syntax[core]"`.
+The binding shares the `expressif` namespace with other Expressif packages.
+
+```python
+from expressif.syntax import language
+from tree_sitter import Language, Parser
+
+parser = Parser(Language(language()))
+tree = parser.parse(b"select($-1)")
+```
+
 ## Development
 
 Install the dependencies:

@@ -1,9 +1,9 @@
 [build-system]
-requires = ["setuptools>=62.4.0", "wheel"]
+requires = ["setuptools>=70.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tree-sitter-expressif"
+name = "expressif-syntax"
 description = "Tree-sitter parser for the Expressif expression language"
 version = "0.1.0"
 keywords = ["incremental", "parsing", "tree-sitter", "expressif"]
