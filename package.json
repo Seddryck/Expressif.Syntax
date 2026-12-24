@@ -1,10 +1,12 @@
 {
-  "name": "tree-sitter-expressif",
+  "name": "@expressif/syntax",
   "version": "0.1.0",
   "description": "Tree-sitter parser for the Expressif expression language",
   "type": "module",
-  "main": "bindings/node",
-  "types": "bindings/node",
+  "main": "./bindings/node/index.js",
+  "exports": "./bindings/node/index.js",
+  "publishConfig": { "access": "public" },
+  "types": "./bindings/node/index.d.ts",
   "files": [
     "grammar.js",
     "tree-sitter.json",

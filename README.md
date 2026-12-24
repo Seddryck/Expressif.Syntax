@@ -343,6 +343,21 @@ parser = Parser(Language(language()))
 tree = parser.parse(b"select($-1)")
 ```
 
+## Node.js
+
+`@expressif/syntax` is the parser package in the `@expressif/*` family. Install it with
+`npm install @expressif/syntax tree-sitter`. Building the native binding from source
+requires a C/C++ toolchain and Python for node-gyp.
+
+```js
+import Parser from "tree-sitter";
+import syntax from "@expressif/syntax";
+
+const parser = new Parser();
+parser.setLanguage(syntax);
+const tree = parser.parse("select($-1)");
+```
+
 ## Development
 
 Install the dependencies:
