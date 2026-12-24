@@ -28,7 +28,7 @@ type NodeInfo =
  *
  * @example
  * import Parser from "tree-sitter";
- * import Expressif from "tree-sitter-expressif";
+ * import Expressif from "@expressif/syntax";
  *
  * const parser = new Parser();
  * parser.setLanguage(Expressif);

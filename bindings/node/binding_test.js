@@ -1,15 +1,12 @@
 import assert from "node:assert";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import Parser from "tree-sitter";
-import language from "./index.js";
+import language from "@expressif/syntax";
 
 test("can load grammar", () => {
   const parser = new Parser();
-  assert.doesNotReject(async () => {
-    const { default: language } = await import("./index.js");
-    parser.setLanguage(language);
-  });
+  parser.setLanguage(language);
+  assert.equal(parser.parse("select($-1)").rootNode.hasError, false);
 });
 
 test("from-end references preserve their direction tokens and highlighting", () => {
@@ -30,7 +27,7 @@ test("from-end references preserve their direction tokens and highlighting", () 
     { text: "$-1", start: 7, end: 10, direction: "from_end", marker: "-", index: "1" },
     { text: "$^0", start: 12, end: 15, direction: "from_end", marker: "^", index: "0" },
   ]);
-  const query = new Parser.Query(language, readFileSync(new URL("../../queries/highlights.scm", import.meta.url), "utf8"));
+  const query = new Parser.Query(language, language.HIGHLIGHTS_QUERY);
   const captures = query.captures(tree.rootNode);
   assert.deepEqual(captures.filter(c => c.name === "operator").map(c => c.node.text), ["-", "^"]);
   assert.deepEqual(captures.filter(c => c.name === "number").map(c => c.node.text), ["1", "0"]);
@@ -56,7 +53,7 @@ test("tuple binding preserves named fields, token order, positions, and highligh
     { text: "~subtract", name: "subtract", tilde: "~", children: ["~", "function_name"], named: ["function_name"], start: { row: 1, column: 1 }, end: { row: 1, column: 10 } },
     { text: "unknown-function~", name: "unknown-function", tilde: "~", children: ["function_name", "~"], named: ["function_name"], start: { row: 1, column: 12 }, end: { row: 1, column: 29 } },
   ]);
-  const query = new Parser.Query(language, readFileSync(new URL("../../queries/highlights.scm", import.meta.url), "utf8"));
+  const query = new Parser.Query(language, language.HIGHLIGHTS_QUERY);
   assert.deepEqual(query.captures(tree.rootNode).filter(c => c.name === "operator").map(c => c.node.text), ["~", "~"]);
 });
 
